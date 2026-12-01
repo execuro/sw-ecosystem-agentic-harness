@@ -7,6 +7,8 @@ release.
 
 ## [Unreleased]
 
+## [0.1.16] - 2026-11-30
+
 ### Added
 
 - **`sw-feature-status` skill.** One read-only table of every feature in
@@ -39,6 +41,13 @@ release.
   The Copilot adapter drops `Skill`, which has no Copilot equivalent.
 
 ### Fixed
+
+- **Editor runs below readiness now always raise new questions.** An answers-only
+  batch skipped the checks and raised no new question, so a PRD under 90% or a
+  spec under 5/5 was left with nothing to answer. Editor mode of
+  `sw-design-requirements` and `sw-design-solution` now closes each remaining
+  gap in the same run: it raises advised questions or runs the missing check,
+  even in a light batch, and ends below readiness only when neither is possible.
 
 - **PRD IDs no longer collide across developers.** A new PRD takes its ID from
   the feature's ticket key, whatever the tracker (`SHOP-12`, `GH-45`), so the
