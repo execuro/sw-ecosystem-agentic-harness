@@ -6,7 +6,7 @@ Entered once research and evidence are gathered. Decides how the architect and Q
 
 **One message, two spawns** — `sw-shopware-architect` and `sw-qa-engineer` (plan mode), parallel not sequential.
 
-Architect brief: PRD path, ACs, version + evidence, step-3 KB paths, the three evidence rules, plus: every literal identifier (class, tag, prop, field type) needs its own citation; the ADR-candidate bar (*ADR flow*, Detect); report ≤ 40 lines — one line/decision (`Decision | mechanism | vendor file:line (live call site) | KB path — "quoted sentence" | verified/unverified`) plus Extension points, Data model, Work slices, ADR candidates, Trade-offs, Verified assumptions, Open questions; never `list_docs`.
+Architect brief: PRD path, ACs, version + evidence, step-3 KB paths, the three evidence rules, plus: every literal identifier (class, tag, prop, field type) needs its own citation; the ADR-candidate bar (*ADR flow*, Detect); report ≤ 40 lines: one line/decision (`Decision | mechanism | vendor file:line (live call site) | KB path — "quoted sentence" | verified/unverified`) plus Extension points, Data model, Work slices, ADR candidates, Trade-offs, **Alternatives** (per central decision: each other option that works on the installed version, how it differs in data model, cost or what users see, and the recommended one; or `none valid` with the reason), Verified assumptions, Open questions; never `list_docs`.
 
 QA brief, tagged "plan mode": PRD ACs, version + evidence, plugin directory, placeholders allowed (`<service>`, `<route>`, `<class>`), report ≤ 25 lines: `AC-n | level | test file (placeholders allowed) | scenario | first failure | edge cases`.
 
