@@ -32,6 +32,15 @@ release.
   result), required for C-4. `sw-implement-feature` executes it before the
   first AC and goes on in the same run; it stops and points to
   `sw-design-solution`, not `sw-setup`, when the block is missing.
+- **A spec decision disproved by implementation is recorded, not lost.**
+  `sw-design-solution` accepted a mechanism found in `vendor/` as proof of its
+  effect; a permission decision passed review and failed at the first
+  authenticated request. It now proves the behaviour on the real request path
+  with the real actor. When `sw-implement-feature` finds the spec wrong, it
+  blocks only the affected ACs, finishes the others, writes the finding into
+  the spec (decision marked, §5 `[implementation]` line, C-3 `No`, status
+  *In progress*) and ends with the `sw-design-solution` command, which treats
+  the finding first.
 ### Added
 
 - **`sw-feature-status` skill.** One read-only table of every feature in
