@@ -82,6 +82,13 @@ Known-preferred shapes this spec's implementation plan must produce directly, so
 
 For any decision in §2 without a known-preferred shape, note it here so `sw-implement-feature` runs its own per-AC conformance check on first implementation of that shape — do not assert a preference that hasn't been checked.
 
+**Test runtime:** <!-- where each kind of test runs, checked in this project, so sw-implement-feature never has to guess. -->
+
+| Test kind | Where it runs | Command | Checked |
+| --- | --- | --- | --- |
+| PHPUnit | <!-- e.g. web container --> | <!-- e.g. docker compose exec web vendor/bin/phpunit -c custom/plugins/<Name>/phpunit.xml.dist --> | <!-- what was checked --> |
+| Playwright | <!-- host or web container: where Chromium is installed --> | <!-- e.g. from tests/acceptance on the host: APP_URL=http://127.0.0.1:<published port>/ npx playwright test --grep @AC-1 --> | <!-- browser cache path found, shop reachable at that URL --> |
+
 **Gate:** the feature is not done until `shopware-cli extension validate --full --exclude sw-cli` reports zero errors for the plugin. This is what `sw-verify-feature` checks at the end.
 
 ## 5. Decision Log
@@ -115,7 +122,7 @@ Rules: one block per question, a `**Q-n**` line, `[adr]`/`[gate]` tag right afte
 | C-1 | Every §2 decision has an extension point and a `Verified by` citation | <!-- yes/no --> |
 | C-2 | Domain model changes scoped — entities/fields/migrations named, or "none" | <!-- yes/no --> |
 | C-3 | Architecture & stack decisions vetted against the installed version, or marked no impact — any `(unverified — …)` decision fails this | <!-- yes/no --> |
-| C-4 | Every AC in §3 has an implementation plan and tests at the right level, every marker carries `<id>`, plugin header filled, and for a new plugin §3 *Plugin bootstrap* complete | <!-- yes/no --> |
+| C-4 | Every AC in §3 has an implementation plan and tests at the right level, every marker carries `<id>`, plugin header filled, for a new plugin §3 *Plugin bootstrap* complete, and §4 *Test runtime* filled for every test kind §3 plans | <!-- yes/no --> |
 | C-5 | §6 empty, every user choice settled (*Choice audit*), and no ADR `proposed` / `rejected` | <!-- yes/no --> |
 
 Confidence = criteria met / 5, as a percentage. **Ready for implementation** at 5/5. Otherwise **In progress**.
