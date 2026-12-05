@@ -24,6 +24,14 @@ release.
   (title, topic, proposed decision, alternative, file) and can record an
   explicit Accept given in chat. A ready document ends with the command to run
   next.
+- **A spec for a new plugin no longer deadlocks `sw-implement-feature`.** The
+  skill required the plugin's PHPUnit files before the first AC, while the
+  spec's AC-1 was the step that created the plugin, and `sw-setup` only checks
+  plugin folders that already exist. `sw-design-solution` now writes a
+  *Plugin bootstrap* block in §3 (names, files, test setup, commands, expected
+  result), required for C-4. `sw-implement-feature` executes it before the
+  first AC and goes on in the same run; it stops and points to
+  `sw-design-solution`, not `sw-setup`, when the block is missing.
 ### Added
 
 - **`sw-feature-status` skill.** One read-only table of every feature in
