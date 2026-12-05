@@ -15,4 +15,15 @@ An AC spanning layers is split: backend first (route contract fixed), then Admin
 
 **Docs (ShopwareDevKnowledgeBase MCP).** Tell each implementing agent: `read_doc` the cited pages before writing code; when the spec names a mechanism without a citation, `grep_docs { pattern: "<mechanism>", path: "platform/dev/<version>" }` and read the page first. The version directory matches the installed `shopware/core` (`composer.lock`). The spec's decisions still win; the docs explain how, not whether.
 
-**Architect escalation.** When an implementer reports the spec is ambiguous or wrong for an AC, or the named extension point misbehaves (see the "stop after the first workaround" rule below), first `grep_docs` the KB for that mechanism yourself and `read_doc` the hit. Then spawn `sw-shopware-architect` with the spec path, AC id, the implementer's report, the KB page path (or "no KB page"), and the same detected Shopware/PHP version and evidence, before doing anything else. If the architect's decision stays within the spec, pass it to the implementer and continue; if it changes the spec, stop and report to the user — that change belongs in `sw-design-solution`.
+**Architect escalation.** When an implementer reports the spec is ambiguous or wrong for an AC, or the named extension point misbehaves (see the "stop after the first workaround" rule below), first `grep_docs` the KB for that mechanism yourself and `read_doc` the hit. Then spawn `sw-shopware-architect` with the spec path, AC id, the implementer's report, the KB page path (or "no KB page"), and the same detected Shopware/PHP version and evidence, before doing anything else. If the architect's decision stays within the spec, pass it to the implementer and continue; if it changes the spec, that change belongs in `sw-design-solution`: follow *When the spec is wrong* below.
+
+## When the spec is wrong
+
+The correction is not made here, but the run does not end at once and the finding must not be lost.
+
+1. **Block only what is affected:** the AC, every AC that depends on it, and every AC that uses the same wrong decision. Leave its failing test in place, it is the proof the correction must satisfy.
+2. **Finish the rest.** Every other AC, started or not, goes through its full loop to green, e2e included. Never leave an unaffected AC half built.
+3. **Record the finding in the spec**, the only edits allowed besides status tags: append `(unverified: disproved by AC-n, see D-n)` to the wrong §2 decision; add the §5 line `D-n` tagged `[implementation]` with what was expected, what happened, the failing test and the `vendor/` file:line; set C-3 to `No`, recompute the confidence, and set the status to `In progress`. Do not write the new solution.
+4. **Report once:** ACs passed, ACs blocked and why, and as the last line `Next: sw-design-solution <spec path>` (in Codex `$sw-design-solution <spec path>`). Do not run `sw-verify-feature` while an AC is blocked.
+
+A later run on the corrected spec skips `[done]` ACs unless the correction touches them, and starts from the blocked AC's failing test.

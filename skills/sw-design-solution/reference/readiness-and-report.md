@@ -24,6 +24,7 @@ Chat runs only: skip under `--editor` / `--editor-session` (*Editor mode* has it
 Below 5/5, do not go to step 8 yet. For each unmet criterion, sort what is missing and act on it in this same run:
 
 - **Agent check** (anything the code, the KB or a throwaway check can answer): do it yourself now, per *Research and evidence* rule 4. The architect and QA agents only report, so the main session runs the check. Use disposable scripts or an isolated database copy, then delete them. Anchor the result in the spec. Never present a check as a question to the user.
+- **Finding from implementation** (a §5 line tagged `[implementation]` whose §2 decision is marked `disproved`): treat it first. Re-spawn the architect with the finding, replace the decision, prove the new one on the same path as the failing test, update every AC that used it, and remove the mark. Keep the `[done]` tags of ACs the change does not touch. List in the report the code already written that must change.
 - **User decision** (a real choice between options that changes architecture, data model or test strategy): ask it per *Clarification loop*, up to 4 together, advised.
 - **Missing text** (`_TBD_`, a plan or citation that can be written from known facts): write it now.
 
