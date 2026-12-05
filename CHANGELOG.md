@@ -7,6 +7,23 @@ release.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Chat runs of the design skills keep asking until the document is ready.**
+  Only editor mode had a rule for a run that ends below readiness, so in a chat
+  run, above all on Codex, `sw-design-requirements` and `sw-design-solution`
+  stopped at a report under 90% or 5/5 with no question for the user. Both
+  skills now read their reference files before the first question, ask the
+  questions of a round together (with a chat fallback on Codex, where the
+  question tool does not wait for the answer), and keep closing gaps in the
+  same run until the document is ready, a question is waiting for the user, or
+  no step can close a gap. 90% or 5/5 now means nothing is left to ask: a PRD
+  is capped at 89% while a requirement was decided by the agent, and a spec
+  runs a *Choice audit* so an option the user should pick is asked instead of
+  settled by the architect. A run that ends with a `proposed` ADR recaps it
+  (title, topic, proposed decision, alternative, file) and can record an
+  explicit Accept given in chat. A ready document ends with the command to run
+  next.
 ### Added
 
 - **`sw-feature-status` skill.** One read-only table of every feature in

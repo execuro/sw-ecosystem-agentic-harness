@@ -91,7 +91,7 @@ Blocks: AC-2
   - [qa] against: one-line reason
 -->
 
-A question earns its place only if it changes architecture, data model, or test strategy, or is a decision still `(unverified — static citation only)`. Any open question blocks *Ready for implementation*.
+A question earns its place only if it changes architecture, data model, or test strategy, is an unsettled user choice (*Choice audit*), or is a decision still `(unverified — static citation only)`. Any open question blocks *Ready for implementation*.
 
 Rules: one block per question, a `**Q-n**` line, `[adr]`/`[gate]` tag right after the id for the ADR Extract/Keep and readiness-override asks, optional `Blocks:` line. Options are `- [ ] <Letter>: text`, 2–4 of them, exactly one `(recommended)`. Agent notes are indented `  - [<agent>] text` under the option they judge; a note under the question line only when no option is recommended. An answer is `[x]` on one option, or an own-answer line `- [x] ✎ text`. Older specs (a legacy question table) are converted to this format automatically on the first editor-mode write.
 
@@ -103,7 +103,7 @@ Rules: one block per question, a `**Q-n**` line, `[adr]`/`[gate]` tag right afte
 | C-2 | Domain model changes scoped — entities/fields/migrations named, or "none" | <!-- yes/no --> |
 | C-3 | Architecture & stack decisions vetted against the installed version, or marked no impact — any `(unverified — …)` decision fails this | <!-- yes/no --> |
 | C-4 | Every AC in §3 has an implementation plan and tests at the right level, every marker carries `<id>`, plugin header filled | <!-- yes/no --> |
-| C-5 | §6 empty, and no ADR `proposed` / `rejected` | <!-- yes/no --> |
+| C-5 | §6 empty, every user choice settled (*Choice audit*), and no ADR `proposed` / `rejected` | <!-- yes/no --> |
 
 Confidence = criteria met / 5, as a percentage. **Ready for implementation** at 5/5. Otherwise **In progress**.
 ```
