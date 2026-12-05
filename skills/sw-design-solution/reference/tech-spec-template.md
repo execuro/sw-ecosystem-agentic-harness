@@ -52,9 +52,10 @@ One block per acceptance criterion in the source PRD — same `AC-n` numbering, 
 | Item | Value |
 | --- | --- |
 | Folder / technical name | <!-- custom/plugins/<Name> --> |
-| Composer package, version, `shopware/core` constraint | <!-- vendor/name, 1.0.0, ~6.7.0 --> |
+| Composer package, version, `shopware/core` constraint | <!-- vendor/name, 1.0.0, and a lower bound at the first version that has every API §2 uses, e.g. >=6.7.13.0 <6.8.0 for declarative custom fields --> |
 | Namespace / plugin class | <!-- Vendor\Name, src/<Name>.php --> |
-| Label and description, per language | <!-- en-GB, de-DE, … --> |
+| Label and description, per language | <!-- en-GB, de-DE, …; each description 150 to 185 characters --> |
+| Package metadata | <!-- license (e.g. proprietary), authors, extra.manufacturerLink and extra.supportLink per language, icon src/Resources/config/plugin.png (112x112). Required by `shopware-cli extension validate` for every plugin, internal or not --> |
 | Files to create | <!-- every path: composer.json, plugin class, src/Resources/config/services.yaml, phpunit.xml.dist, tests/TestBootstrap.php, test directories, tests/acceptance/tests/<Name>/, Jest config and package.json only if §3 plans Jest tests --> |
 | Test setup | <!-- KERNEL_CLASS, APP_ENV, suites, TestBootstrapper calls, test namespace --> |
 | Commands, in order, and where they run | <!-- e.g. in the `web` container: bin/console plugin:refresh; bin/console plugin:install --activate <Name>; vendor/bin/phpunit -c custom/plugins/<Name>/phpunit.xml.dist --list-tests --> |
