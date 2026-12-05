@@ -50,6 +50,13 @@ release.
   checked), required for C-4. `sw-implement-feature` follows it, or looks on
   the host and in the container when it is missing or wrong, and stops only
   when neither has Chromium. `sw-setup` checks both places and the macOS path.
+- **New plugins pass the package check from the start.** Two implemented
+  plugins failed `shopware-cli extension validate` with 28 errors each:
+  no license, author, icon, manufacturer or support links, and descriptions
+  shorter than 150 characters. One also allowed Shopware versions older than
+  the API it used. The *Plugin bootstrap* block of the spec now has a
+  *Package metadata* row and asks for descriptions of 150 to 185 characters
+  and a `shopware/core` lower bound checked against the APIs the spec uses.
 ### Added
 
 - **`sw-feature-status` skill.** One read-only table of every feature in
