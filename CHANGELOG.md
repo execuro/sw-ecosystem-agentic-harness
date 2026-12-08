@@ -43,12 +43,12 @@ release.
   the `sw-design-solution` command, which treats the finding first, in chat
   and in the Specs Editor.
 - **Browser tests run where the browsers are.** `sw-implement-feature` looked
-  for Chromium only in the web container and only in `~/.cache/ms-playwright`,
-  the Linux path, so it sent the user to `sw-setup` while Chromium was
-  installed on the macOS host. It now looks on the host and in the container,
-  in the folders `sw-setup` lists (macOS and Linux), uses the place that has
-  Chromium, and passes it to `sw-qa-engineer`, which runs Playwright there.
-  `sw-setup` checks both places too.
+  for Chromium only in the Linux folder `~/.cache/ms-playwright`, so it sent
+  the user to `sw-setup` while Chromium was installed on the macOS host. It
+  now checks the host and the web container in the folders `sw-setup` lists,
+  uses the place that has Chromium and passes it to `sw-qa-engineer`, which
+  runs Playwright there. `sw-setup` checks both places too, without the
+  network.
 - **New plugins pass the package check from the start.** Two implemented
   plugins failed `shopware-cli extension validate` with 28 errors each:
   no license, author, icon, manufacturer or support links, and descriptions

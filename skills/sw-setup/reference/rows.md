@@ -235,10 +235,9 @@ So this row never blocks readiness, and it never probes. It asks.
 ## 7. Playwright browsers
 
 - **Check:** Chromium for the Playwright version in
-  `tests/acceptance/package.json`, on the host (`npx playwright install
-  --dry-run` output, or `$PLAYWRIGHT_BROWSERS_PATH`,
-  `~/Library/Caches/ms-playwright` on macOS, `~/.cache/ms-playwright` on
-  Linux) or in the web container (the same paths inside it).
+  `tests/acceptance/package.json`, on the host and in the web container, in
+  `$PLAYWRIGHT_BROWSERS_PATH`, `~/Library/Caches/ms-playwright` (macOS) or
+  `~/.cache/ms-playwright` (Linux).
 - **Ticked:** Chromium present in at least one of the two. Say which.
 - **Fix:** `npx playwright install --with-deps chromium` run inside
   `tests/acceptance` (guideline §3.7). Needs the Acceptance-test project row
