@@ -2,7 +2,7 @@
 
 Copy verbatim, fill, delete every `<!-- -->` hint. Keep section numbers and titles unchanged — `sw-implement-feature` and `sw-verify-feature` key off them (the AC-n identifiers especially, they must match the source PRD exactly).
 
-Unknown content stays `_TBD_`. Never delete an empty section; an empty section is a signal, an invented one is a defect. Status is `In progress` or `Ready for implementation`; Confidence is the share of §7 criteria met.
+Unknown content stays `_TBD_`. Never delete an empty section; an empty section is a signal, an invented one is a defect. Status is `In progress` or `Ready for implementation`; Confidence is the share of §7 criteria met. The header table is the status other tools read: every edit to §7 rewrites `Status` and `Confidence` there in the same write.
 
 ---
 
@@ -90,7 +90,7 @@ One line per resolved decision — architect-sourced, clarification-loop-sourced
 
 | # | Topic | Decision | Date | Tag |
 | --- | --- | --- | --- | --- |
-| D-1 | <!-- --> | <!-- --> | YYYY-MM-DD | <!-- [architect] if sourced from sw-shopware-architect, else blank --> |
+| D-1 | <!-- --> | <!-- --> | YYYY-MM-DD | <!-- [architect] if sourced from sw-shopware-architect, [implementation] if written by sw-implement-feature for a decision a test disproved, else blank --> |
 
 ## 6. Open Questions
 

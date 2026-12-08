@@ -44,23 +44,23 @@ Then work through the reference files in this skill's directory, in order:
 | --- | --- | --- |
 | `reference/plugin-bootstrap.md` | only when the spec's plugin is new and missing or incomplete | the skeleton to create, how to prove it, and when to stop instead |
 | `reference/build-order.md` | before spawning any AC | the spec's §3 Parallel groups, the fallback for specs without dependency data, the proven-approach guard, and when to stop a group |
-| `reference/delegation.md` | once the build order is known | which agent owns each AC, what every brief must contain, the KB docs rule, and the architect escalation path |
+| `reference/delegation.md` | once the build order is known | which agent owns each AC, what every brief must contain, the KB docs rule, the architect escalation path, and what to do when the spec is wrong |
 | `reference/ac-loop.md` | once per acceptance criterion | steps 1-5 — test first, implement, conform, confirm (including running that AC's e2e now), scope check — plus the rules on multi-interface ACs, deviating from the spec, and migrations |
 
 You orchestrate; you do not write feature code yourself.
 
 ## Completion check
 
-Once every AC in the spec has been implemented:
+Once every AC in the spec has been implemented (when an AC is blocked because the spec is wrong, skip this check and `sw-verify-feature`, and follow *When the spec is wrong* in `reference/delegation.md`):
 
 1. Verify that every AC has relevant code and a passing test — unit/integration and, where applicable, its e2e scenario already run per-AC in step 4 above — walk the spec's AC list explicitly, do not assume.
 2. If any test is not passing, fix the implementation and re-check. Do not report completion with known failing tests.
 3. Once all relevant tests pass, run the **`sw-verify-feature`** skill against the same spec path, as the final step of this flow — since every AC's tests (including e2e) already ran during implementation, this is a full-feature audit and cross-check, not the first execution of any test, and it still produces the authoritative pass/not pass/partly report per AC.
 
-**Status tags.** After an AC's own tests pass, you may mark it in the spec by inserting `[done]` (or `[partly]` when only part of the plan landed) directly after its bold id — `- **AC-2** [done] (FR-3)` — and the same on the matching `- **FR-n**` / `- **AC-n**` line of the PRD. Edit that line only; touch nothing else in either document. The Specs Editor and `sw-verify-feature` read and preserve these tags.
+**Status tags.** After an AC's own tests pass, you may mark it in the spec by inserting `[done]` (or `[partly]` when only part of the plan landed) directly after its bold id — `- **AC-2** [done] (FR-3)` — and the same on the matching `- **FR-n**` / `- **AC-n**` line of the PRD. Edit that line only; touch nothing else in either document. The one exception is the spec finding written per *When the spec is wrong* in `reference/delegation.md`. The Specs Editor and `sw-verify-feature` read and preserve these tags.
 
 **No verification loop.** If the report is not fully verified, fix only what it names as a real defect, then run `sw-verify-feature` once more. A test that fails there but passes when re-run alone under the test-run lock is interference, not a defect: change no code for it. After the second run, stop and report whatever it says, with the open items; never start a third run on your own.
 
 ## Report
 
-After `sw-verify-feature` completes, relay its report to the user. Do not produce a second, separate summary — `sw-verify-feature`'s report is the source of truth for completion status.
+After `sw-verify-feature` completes, relay its report to the user. Do not produce a second, separate summary — `sw-verify-feature`'s report is the source of truth for completion status. A run that ends with blocked ACs reports per *When the spec is wrong* instead.

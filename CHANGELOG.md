@@ -33,6 +33,18 @@ release.
   result), required for C-4. `sw-implement-feature` executes it before the
   first AC and goes on in the same run; it stops and points to
   `sw-design-solution`, not `sw-setup`, when the block is missing.
+- **A spec decision disproved by implementation is recorded, not lost.**
+  `sw-design-solution` accepted a mechanism found in `vendor/` as proof of its
+  effect; a permission decision passed review and failed at the first
+  authenticated request. A decision that depends on runtime context (ACL,
+  sales channel, cache, event order) is now covered by the tests of the ACs
+  that use it. When `sw-implement-feature` finds the spec wrong, it blocks
+  only the affected ACs, finishes the others, writes the finding into the
+  spec (decision marked unverified, §5 `[implementation]` row, C-3 `No`,
+  header status *In progress* with the confidence recomputed) and ends with
+  the `sw-design-solution` command, which treats the finding first, in chat
+  and in the Specs Editor.
+
 ## [0.1.16] - 2026-11-30
 
 ### Added
