@@ -47,6 +47,19 @@ _Source: `sw-shopware-architect`'s report, verified in-agent per its evidence ru
 
 One block per acceptance criterion in the source PRD — same `AC-n` numbering, no additions, no omissions. `Depends on` reflects genuine build-order dependencies only (shared migration/entity, shared file, a contract another AC introduces) — never PRD order by default. ACs with `Depends on: none` relative to each other are the parallel groups `sw-implement-feature` hands out concurrently; each AC still runs its own failing-test-first TDD cycle and its own acceptance/e2e test immediately on implementation, never deferred to the final verification pass.
 
+**Plugin bootstrap:** <!-- "none, existing plugin", or every row filled -->
+
+| Item | Value |
+| --- | --- |
+| Folder / technical name | <!-- custom/plugins/<Name> --> |
+| Composer package, version, `shopware/core` constraint | <!-- vendor/name, 1.0.0, ~6.7.0 --> |
+| Namespace / plugin class | <!-- Vendor\Name, src/<Name>.php --> |
+| Label and description, per language | <!-- en-GB, de-DE, … --> |
+| Files to create | <!-- every path: composer.json, plugin class, src/Resources/config/services.yaml, phpunit.xml.dist, tests/TestBootstrap.php, test directories, tests/acceptance/tests/<Name>/, Jest config and package.json only if §3 plans Jest tests --> |
+| Test setup | <!-- KERNEL_CLASS, APP_ENV, suites, TestBootstrapper calls, test namespace --> |
+| Commands, in order, and where they run | <!-- e.g. in the `web` container: bin/console plugin:refresh; bin/console plugin:install --activate <Name>; vendor/bin/phpunit -c custom/plugins/<Name>/phpunit.xml.dist --list-tests --> |
+| Expected result | <!-- plugin installed and active; the test bootstrap loads without an error; an empty test list is fine --> |
+
 **Parallel groups:** <!-- e.g. "Group 1 (parallel): AC-1, AC-3, AC-4 — no shared entity/file. Group 2 (after Group 1): AC-2 — needs the entity AC-1 introduces." One line per group, in build order. -->
 
 <!-- Status tag convention: an optional `[done]` / `[partly]` / `[open]` directly after `**AC-n**` (e.g. `- **AC-1** [partly] (FR-1)`) and after a part label (`- **Decision:** [done] …`); absent = open. Set by the user in the Specs Editor or by sw-implement-feature / sw-verify-feature. Preserve on every rewrite. -->
@@ -91,7 +104,7 @@ Blocks: AC-2
   - [qa] against: one-line reason
 -->
 
-A question earns its place only if it changes architecture, data model, or test strategy, or is a decision still `(unverified — static citation only)`. Any open question blocks *Ready for implementation*.
+A question earns its place only if it changes architecture, data model, or test strategy, is an unsettled user choice that is not about what users see (*Choice audit*), or is a decision still `(unverified — static citation only)`. Any open question blocks *Ready for implementation*.
 
 Rules: one block per question, a `**Q-n**` line, `[adr]`/`[gate]` tag right after the id for the ADR Extract/Keep and readiness-override asks, optional `Blocks:` line. Options are `- [ ] <Letter>: text`, 2–4 of them, exactly one `(recommended)`. Agent notes are indented `  - [<agent>] text` under the option they judge; a note under the question line only when no option is recommended. An answer is `[x]` on one option, or an own-answer line `- [x] ✎ text`. Older specs (a legacy question table) are converted to this format automatically on the first editor-mode write.
 
@@ -102,8 +115,8 @@ Rules: one block per question, a `**Q-n**` line, `[adr]`/`[gate]` tag right afte
 | C-1 | Every §2 decision has an extension point and a `Verified by` citation | <!-- yes/no --> |
 | C-2 | Domain model changes scoped — entities/fields/migrations named, or "none" | <!-- yes/no --> |
 | C-3 | Architecture & stack decisions vetted against the installed version, or marked no impact — any `(unverified — …)` decision fails this | <!-- yes/no --> |
-| C-4 | Every AC in §3 has an implementation plan and tests at the right level, every marker carries `<id>`, plugin header filled | <!-- yes/no --> |
-| C-5 | §6 empty, and no ADR `proposed` / `rejected` | <!-- yes/no --> |
+| C-4 | Every AC in §3 has an implementation plan and tests at the right level, every marker carries `<id>`, plugin header filled, and for a new plugin §3 *Plugin bootstrap* complete | <!-- yes/no --> |
+| C-5 | §6 empty, every user choice settled (*Choice audit*), and no ADR `proposed` / `rejected` | <!-- yes/no --> |
 
 Confidence = criteria met / 5, as a percentage. **Ready for implementation** at 5/5. Otherwise **In progress**.
 ```

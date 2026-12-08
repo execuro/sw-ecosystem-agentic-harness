@@ -7,6 +7,32 @@ release.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Chat runs of the design skills keep asking until the document is ready.**
+  Only editor mode had a rule for a run that ends below readiness, so in a chat
+  run, above all on Codex, `sw-design-requirements` and `sw-design-solution`
+  stopped at a report under 90% or 5/5 with no question for the user. Both
+  skills now read their reference files before the first question, ask the
+  questions of a round together (with a chat fallback on any host whose
+  question tool does not wait for the answer, such as Codex outside Plan mode), and keep closing gaps in the
+  same run until the document is ready, a question is waiting for the user, or
+  no step can close a gap. 90% or 5/5 now means nothing is left to ask: a PRD
+  is capped at 89% while a requirement was decided by the agent, and a spec
+  runs a *Choice audit* so an option the user should pick is asked instead of
+  settled by the architect; a choice about what users see is routed to the PRD
+  session. A run that ends with a `proposed` ADR recaps it
+  (title, topic, proposed decision, alternative, file) and can record an
+  explicit Accept given in chat. A ready document ends with the command to run
+  next.
+- **A spec for a new plugin no longer deadlocks `sw-implement-feature`.** The
+  skill required the plugin's PHPUnit files before the first AC, while the
+  spec's AC-1 was the step that created the plugin, and `sw-setup` only checks
+  plugin folders that already exist. `sw-design-solution` now writes a
+  *Plugin bootstrap* block in §3 (names, files, test setup, commands, expected
+  result), required for C-4. `sw-implement-feature` executes it before the
+  first AC and goes on in the same run; it stops and points to
+  `sw-design-solution`, not `sw-setup`, when the block is missing.
 ## [0.1.16] - 2026-11-30
 
 ### Added
