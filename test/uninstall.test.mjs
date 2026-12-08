@@ -147,16 +147,21 @@ test('a lock from an unknown content version is refused with an upgrade hint', (
   } finally { cleanup(root); }
 });
 
-test('uninstall --agent removes one host and leaves the others installed', () => {
+test('uninstall --agent is refused, in both outputs, and the project is unchanged', () => {
   const root = hostRepo({ dirs: ALL_MARKERS });
   try {
     run(['apply', '--yes', ...ALL_AGENT_FLAGS, '--root', root]);
-    run(['uninstall', '--yes', '--agent', 'codex', '--root', root]);
-    assert.equal(exists(root, '.codex/agents/sw-qa-engineer.toml'), false);
-    assert.ok(exists(root, '.claude/agents/sw-qa-engineer.md'));
-    assert.ok(readLock(root), 'the lock must survive a partial uninstall');
-    assert.ok(readJson(root, '.mcp.json').mcpServers, 'shared config must survive another agent leaving');
-    assert.ok(readJson(root, '.claude/settings.json').hooks, 'claude-code hooks must survive');
+    const before = snapshot(root);
+    const args = ['uninstall', '--yes', '--agent', 'codex', '--root', root];
+    const json = run(args);
+    assert.notEqual(json.code, 0);
+    const body = parse(json);
+    assert.equal(body.ok, false);
+    assert.match(body.error, /every agent.*use `agents`/);
+    const human = run(args, { json: false });
+    assert.notEqual(human.code, 0);
+    assert.match(human.stderr + human.stdout, /every agent/);
+    assert.deepEqual(snapshot(root), before);
   } finally { cleanup(root); }
 });
 
@@ -174,5 +179,14 @@ test('apply after uninstall reinstalls cleanly', () => {
     delete first['.sw-ai-sdk/sw-ecosystem-agentic-harness.json'];
     delete second['.sw-ai-sdk/sw-ecosystem-agentic-harness.json'];
     assert.deepEqual(second, first);
+  } finally { cleanup(root); }
+});
+
+test('uninstall --agent bogus gets the same refusal as a valid id', () => {
+  const root = hostRepo({ dirs: ALL_MARKERS });
+  try {
+    const r = run(['uninstall', '--yes', '--agent', 'bogus', '--root', root]);
+    assert.notEqual(r.code, 0);
+    assert.match(parse(r).error, /every agent.*use `agents`/);
   } finally { cleanup(root); }
 });

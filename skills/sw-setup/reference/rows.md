@@ -321,8 +321,9 @@ So this row never blocks readiness, and it never probes. It asks.
   show generated/secret files as untracked.
 - **Uninstall:** to remove the harness, the user runs
   `npx -y @execuro-sw-ecosystem/sw-ecosystem-agentic-harness@latest uninstall --yes`.
-  It removes only what the installer's lock records. These lines, `tests/acceptance/` and `docs/project-wiki/` stay, and
-  it lists them as `left_in_place`; the user removes them by hand.
+  It removes only what the installer's lock records, for every agent. These
+  lines, `tests/acceptance/` and `docs/project-wiki/` stay, and it lists them
+  as `left_in_place`; the user removes them by hand.
 
 ## 12. Package updates (optional)
 

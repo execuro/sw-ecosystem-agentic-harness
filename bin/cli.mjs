@@ -33,7 +33,7 @@ const USAGE = `usage: sw-ecosystem-agentic-harness <command> [options]
   status     [--agent <a>] [--scope project|user] [--root <path>]
   plan       [--agent <a>] [--scope project|user] [--root <path>]
   apply      --yes [--agent <a>] [--scope project|user] [--root <path>]
-  uninstall  --yes [--agent <a>] [--scope project|user] [--root <path>]
+  uninstall  --yes [--scope project|user] [--root <path>]
   agents     [--agent <a> ...] [--scope project|user] [--root <path>]
              show, or with --agent anchor, the project's target agents
   guide      print the install protocol
@@ -49,8 +49,8 @@ const USAGE = `usage: sw-ecosystem-agentic-harness <command> [options]
   one exists; else, with a terminal attached, an interactive picker; else
   exit 2 with the four "... install --agent <a>" commands as help. An
   explicit choice is anchored on the first install. status reports only the
-  anchored agents when there are any; uninstall keeps covering every agent
-  by default and prunes the agents it removes from the anchored targets.
+  anchored agents when there are any; uninstall always covers every agent
+  and prunes them from the anchored targets; it refuses --agent.
 
   --scope defaults to project: nothing is written under your home directory
   unless you ask for it. --root defaults to the current directory.

@@ -23,8 +23,8 @@ vehicle on any host.
 | --- | --- | --- |
 | Skills | `skills/` | 11 `sw-*` skills: `sw-setup`, `sw-discover-tender`, `sw-design-requirements`, `sw-design-solution`, `sw-implement-feature`, `sw-document-feature`, `sw-feature-status`, `sw-verify-feature` and its three verifiers (`-ac-tests`, `-architecture`, `-code-quality`) |
 | Sub-agents | `agents/` | `sw-storefront-developer`, `sw-php-backend-developer`, `sw-admin-frontend-developer`, `sw-qa-engineer`, `sw-shopware-architect`, `sw-product-manager`, `sw-tender-editor`, `sw-editor-batch` |
-| Codex adapters | `adapters/codex/` | The seven agents as Codex TOML roles — Codex plugins cannot ship sub-agents, so the installer writes these into `.codex/agents/` |
-| Copilot adapters | `adapters/copilot/` | The same seven as `.agent.md`, with Claude tool names mapped to Copilot's |
+| Codex adapters | `adapters/codex/` | The eight agents as Codex TOML roles — Codex plugins cannot ship sub-agents, so the installer writes these into `.codex/agents/` |
+| Copilot adapters | `adapters/copilot/` | The same eight as `.agent.md`, with Claude tool names mapped to Copilot's |
 | Project files | `project/` | What the installer writes into your repository besides skills and agents: the router, the hook, the Cursor rule, permission rules and MCP servers — see `project/README.md` |
 | Installer | `bin/`, `lib/` | The `sw-ecosystem-agentic-harness` CLI |
 
@@ -61,7 +61,7 @@ stops with one line saying so.
 | `status` | read-only; the target agents, what is installed, what drifted, and each agent's `skills_dir` |
 | `plan` | the exact changes, written as a diff; writes nothing |
 | `apply --yes` | performs them |
-| `uninstall --yes` | removes what the lock file records and lists what it left (see Uninstall) |
+| `uninstall --yes` | removes what the lock file records, for every agent, and lists what it left (see Uninstall) |
 | `guide` | the install protocol, the single source of truth |
 
 Flags: `--agent claude-code|codex|copilot|cursor` (repeatable), `--scope
@@ -83,8 +83,8 @@ a target. `agents --agent <a>` (repeatable) anchors exactly those agents and
 writes nothing else; the first `install` with `--agent` or the picker anchors
 its choice too. Once anchored, `status` judges only those agents (the others
 report `not-targeted`) and `apply --yes` runs without `--agent`. `uninstall`
-keeps covering every agent by default and prunes what it removes from the
-targets.
+always covers every agent, refuses `--agent` and prunes what it removes from
+the targets.
 
 ### Output
 
@@ -223,26 +223,23 @@ npx -y @execuro-sw-ecosystem/sw-ecosystem-agentic-harness@latest uninstall --yes
 ```
 
 It removes exactly what the lock file at `var/sw-ai-sdk/harness.lock.json`
-records, keeps anything you hand-edited and tells you what it kept. A full
-uninstall also removes the lock, the anchored target agents, the `sw-setup`
-note of declined editors and the then-empty `var/sw-ai-sdk/`. Empty `.claude/`,
-`.codex/`, `.github/`, `.vscode/`, `.cursor/` and `.agents/` stay.
+records, for every agent at once, keeps anything you hand-edited and tells you
+what it kept. It also removes the lock, the anchored target agents, the
+`sw-setup` note of declined editors and the then-empty `var/sw-ai-sdk/`. Empty
+`.claude/`, `.codex/`, `.github/`, `.vscode/`, `.cursor/` and `.agents/` stay.
 
-`--agent <a>` (repeatable) removes only that agent's skills, sub-agents and
-config. A shared entry — a `.mcp.json` server, a permission rule, a router
-block — goes when the last agent that uses it is removed. A lock written by an
-older version has no such record, so under `--agent` its shared entries stay
-and are reported.
+`--agent` is refused, with nothing removed: to stop targeting one agent, use
+`agents`.
 
-It never deletes what it did not install, and lists it as `left_in_place`
-(also in `--json`):
+Beyond the lock and the `sw-setup` note beside it, it deletes nothing it did
+not install. It lists what exists and stays as `left_in_place` (also in
+`--json`; empty under `--scope user` and when no lock is found):
 
 - the Specs Editor and Tender Discovery Tool skills, with the exact
   `npx -y @execuro-sw-ecosystem/<package>@latest uninstall-skill --target <skills dir>`
   to remove them;
-- the `.gitignore` lines `sw-setup` added;
-- `tests/acceptance/` and `docs/project-wiki/`;
-- shared config another agent still uses.
+- the `.gitignore` lines `sw-setup` may have added;
+- `tests/acceptance/` and `docs/project-wiki/`.
 
 ### From a skill
 
