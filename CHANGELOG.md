@@ -14,13 +14,14 @@ release.
   run, above all on Codex, `sw-design-requirements` and `sw-design-solution`
   stopped at a report under 90% or 5/5 with no question for the user. Both
   skills now read their reference files before the first question, ask the
-  questions of a round together (with a chat fallback on Codex, where the
-  question tool does not wait for the answer), and keep closing gaps in the
+  questions of a round together (with a chat fallback on any host whose
+  question tool does not wait for the answer, such as Codex outside Plan mode), and keep closing gaps in the
   same run until the document is ready, a question is waiting for the user, or
   no step can close a gap. 90% or 5/5 now means nothing is left to ask: a PRD
   is capped at 89% while a requirement was decided by the agent, and a spec
   runs a *Choice audit* so an option the user should pick is asked instead of
-  settled by the architect. A run that ends with a `proposed` ADR recaps it
+  settled by the architect; a choice about what users see is routed to the PRD
+  session. A run that ends with a `proposed` ADR recaps it
   (title, topic, proposed decision, alternative, file) and can record an
   explicit Accept given in chat. A ready document ends with the command to run
   next.
