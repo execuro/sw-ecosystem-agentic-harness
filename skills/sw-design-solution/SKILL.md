@@ -26,9 +26,7 @@ Answers **how**, never **what**/**why**. Never re-litigate, question, or change 
 
 ## Procedure
 
-**Before the first question or spawn, open and read every file in the table below** except `reference/editor-mode.md` (only for `--editor-session`) and `reference/adr-template.md` (only on Extract). Do not work from this page alone. `--editor` runs follow their own gate first.
-
-Then work through the reference files in this skill's directory, in order:
+**Before the first question or spawn, open and read every file in the table below, in order**, except `reference/editor-mode.md` (only for `--editor-session`) and `reference/adr-template.md` (only on Extract). Do not work from this page alone. `--editor` runs follow their own gate first.
 
 | File | When | What it decides |
 | --- | --- | --- |

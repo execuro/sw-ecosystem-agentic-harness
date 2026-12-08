@@ -10,7 +10,6 @@ Entered from step 0 of `sw-implement-feature`, before any AC, when the spec's pl
 | block filled, folder present, some listed files missing | an interrupted bootstrap: create only the missing files, never overwrite one |
 | new plugin, but the block is missing or has an empty or `_TBD_` row | stop, write nothing: `The spec does not say how to create the plugin. Run sw-design-solution <spec path> to add it, then re-run this skill.` Name the missing rows |
 | block says "none, existing plugin", folder absent | stop, the checkout or the spec is wrong: report it |
-| existing plugin, test files missing | not a bootstrap: stop, tell the user to run `sw-setup` |
 
 ## Execute
 
