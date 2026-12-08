@@ -38,18 +38,16 @@ release.
   authenticated request. It now proves the behaviour on the real request path
   with the real actor. When `sw-implement-feature` finds the spec wrong, it
   blocks only the affected ACs, finishes the others, writes the finding into
-  the spec (decision marked, §5 `[implementation]` line, C-3 `No`, status
-  *In progress*) and ends with the `sw-design-solution` command, which treats
-  the finding first.
-- **Browser tests run where the browsers are.** A spec said "run Playwright in
-  the web runtime"; `sw-implement-feature` read it as the web container, found
-  no Linux Chromium there and sent the user to `sw-setup`, while Chromium was
-  installed on the macOS host. Both skills and `sw-setup` also looked only in
-  `~/.cache/ms-playwright`, the Linux path. `sw-design-solution` now writes a
-  *Test runtime* table in §4 (where each test kind runs, the command, what was
-  checked), required for C-4. `sw-implement-feature` follows it, or looks on
-  the host and in the container when it is missing or wrong, and stops only
-  when neither has Chromium. `sw-setup` checks both places and the macOS path.
+  the spec (decision marked unverified, §5 `[implementation]` row, C-3 `No`)
+  and ends with the `sw-design-solution` command, which treats the finding
+  first, in chat and in the Specs Editor.
+- **Browser tests run where the browsers are.** `sw-implement-feature` looked
+  for Chromium only in the web container and only in `~/.cache/ms-playwright`,
+  the Linux path, so it sent the user to `sw-setup` while Chromium was
+  installed on the macOS host. It now looks on the host and in the container,
+  in the folders `sw-setup` lists (macOS and Linux), uses the place that has
+  Chromium, and passes it to `sw-qa-engineer`, which runs Playwright there.
+  `sw-setup` checks both places too.
 - **New plugins pass the package check from the start.** Two implemented
   plugins failed `shopware-cli extension validate` with 28 errors each:
   no license, author, icon, manufacturer or support links, and descriptions
