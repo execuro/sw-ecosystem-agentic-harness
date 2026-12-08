@@ -44,6 +44,13 @@ release.
   header status *In progress* with the confidence recomputed) and ends with
   the `sw-design-solution` command, which treats the finding first, in chat
   and in the Specs Editor.
+- **Browser tests run where the browsers are.** `sw-implement-feature` looked
+  for Chromium only in the Linux folder `~/.cache/ms-playwright`, so it sent
+  the user to `sw-setup` while Chromium was installed on the macOS host. It
+  now checks the host and the web container in the folders `sw-setup` lists,
+  uses the place that has Chromium and passes it to `sw-qa-engineer`, which
+  runs Playwright there. `sw-setup` checks both places too, without the
+  network.
 
 ## [0.1.16] - 2026-11-30
 
