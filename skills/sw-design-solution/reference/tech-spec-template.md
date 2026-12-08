@@ -47,7 +47,7 @@ _Source: `sw-shopware-architect`'s report, verified in-agent per its evidence ru
 
 One block per acceptance criterion in the source PRD — same `AC-n` numbering, no additions, no omissions. `Depends on` reflects genuine build-order dependencies only (shared migration/entity, shared file, a contract another AC introduces) — never PRD order by default. ACs with `Depends on: none` relative to each other are the parallel groups `sw-implement-feature` hands out concurrently; each AC still runs its own failing-test-first TDD cycle and its own acceptance/e2e test immediately on implementation, never deferred to the final verification pass.
 
-**Plugin bootstrap:** <!-- "none, existing plugin". For a new plugin, the complete instructions below: `sw-implement-feature` executes them before the first AC and decides nothing itself. -->
+**Plugin bootstrap:** <!-- "none, existing plugin", or every row filled -->
 
 | Item | Value |
 | --- | --- |
@@ -104,7 +104,7 @@ Blocks: AC-2
   - [qa] against: one-line reason
 -->
 
-A question earns its place only if it changes architecture, data model, or test strategy, is an unsettled user choice (*Choice audit*), or is a decision still `(unverified — static citation only)`. Any open question blocks *Ready for implementation*.
+A question earns its place only if it changes architecture, data model, or test strategy, is an unsettled user choice that is not about what users see (*Choice audit*), or is a decision still `(unverified — static citation only)`. Any open question blocks *Ready for implementation*.
 
 Rules: one block per question, a `**Q-n**` line, `[adr]`/`[gate]` tag right after the id for the ADR Extract/Keep and readiness-override asks, optional `Blocks:` line. Options are `- [ ] <Letter>: text`, 2–4 of them, exactly one `(recommended)`. Agent notes are indented `  - [<agent>] text` under the option they judge; a note under the question line only when no option is recommended. An answer is `[x]` on one option, or an own-answer line `- [x] ✎ text`. Older specs (a legacy question table) are converted to this format automatically on the first editor-mode write.
 
