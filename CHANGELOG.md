@@ -36,8 +36,8 @@ release.
 - **A spec decision disproved by implementation is recorded, not lost.**
   `sw-design-solution` accepted a mechanism found in `vendor/` as proof of its
   effect; a permission decision passed review and failed at the first
-  authenticated request. It now proves the behaviour on the real request path
-  with the real actor. When `sw-implement-feature` finds the spec wrong, it
+  authenticated request. A decision that depends on runtime context (ACL, sales
+  channel, cache, event order) is now proven by its first AC test. When `sw-implement-feature` finds the spec wrong, it
   blocks only the affected ACs, finishes the others, writes the finding into
   the spec (decision marked unverified, §5 `[implementation]` row, C-3 `No`,
   header status *In progress* with the confidence recomputed) and ends with
