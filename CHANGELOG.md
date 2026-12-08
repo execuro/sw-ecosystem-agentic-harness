@@ -14,13 +14,14 @@ release.
   run, above all on Codex, `sw-design-requirements` and `sw-design-solution`
   stopped at a report under 90% or 5/5 with no question for the user. Both
   skills now read their reference files before the first question, ask the
-  questions of a round together (with a chat fallback on Codex, where the
-  question tool does not wait for the answer), and keep closing gaps in the
+  questions of a round together (with a chat fallback on any host whose
+  question tool does not wait for the answer, such as Codex outside Plan mode), and keep closing gaps in the
   same run until the document is ready, a question is waiting for the user, or
   no step can close a gap. 90% or 5/5 now means nothing is left to ask: a PRD
   is capped at 89% while a requirement was decided by the agent, and a spec
   runs a *Choice audit* so an option the user should pick is asked instead of
-  settled by the architect. A run that ends with a `proposed` ADR recaps it
+  settled by the architect; a choice about what users see is routed to the PRD
+  session. A run that ends with a `proposed` ADR recaps it
   (title, topic, proposed decision, alternative, file) and can record an
   explicit Accept given in chat. A ready document ends with the command to run
   next.
@@ -56,6 +57,9 @@ release.
   the API it used. The *Plugin bootstrap* block of the spec now has a
   *Package metadata* row and asks for descriptions of 150 to 185 characters
   and a `shopware/core` lower bound checked against the APIs the spec uses.
+
+## [0.1.16] - 2026-11-30
+
 ### Added
 
 - **`sw-feature-status` skill.** One read-only table of every feature in
@@ -63,6 +67,15 @@ release.
   command to run.
 ### Fixed
 
+- **Verification no longer loops on "not fully verified" when runs overlap.**
+  `sw-verify-feature` runs its verifiers in parallel, and `sw-implement-feature`
+  runs the ACs of a group in parallel, all against one test database. Two runs
+  writing the same fixture rows deadlock, and InnoDB rolls back one run's whole
+  test transaction, so a random AC failed with `SAVEPOINT ... does not exist`. Every PHPUnit run, cache clear and `theme:compile` now goes
+  through `flock /tmp/sw-test-run.lock timeout 600` inside the web container (a
+  run stuck for 10 minutes is killed, so the lock is always released), a failure with
+  that message is re-run alone before it is scored, and `sw-implement-feature`
+  stops after a second verification run instead of looping.
 - **Editor runs below readiness now always raise new questions.** An answers-only
   batch skipped the checks and raised no new question, so a PRD under 90% or a
   spec under 5/5 was left with nothing to answer. Editor mode of
@@ -79,6 +92,13 @@ release.
   The Copilot adapter drops `Skill`, which has no Copilot equivalent.
 
 ### Fixed
+
+- **Editor runs below readiness now always raise new questions.** An answers-only
+  batch skipped the checks and raised no new question, so a PRD under 90% or a
+  spec under 5/5 was left with nothing to answer. Editor mode of
+  `sw-design-requirements` and `sw-design-solution` now closes each remaining
+  gap in the same run: it raises advised questions or runs the missing check,
+  even in a light batch, and ends below readiness only when neither is possible.
 
 - **PRD IDs no longer collide across developers.** A new PRD takes its ID from
   the feature's ticket key, whatever the tracker (`SHOP-12`, `GH-45`), so the

@@ -12,15 +12,15 @@ Write the file. In continue mode, update `Updated`, `Confidence`, `Status` and �
 
 Chat runs only: skip under `--editor-session` (*Editor mode* has its own rule) and when the run is unattended or the user asked for no questions.
 
-Under 90% (an open §11 question or an unasked doubt always caps the total at 89%, see the rubric), do not go to step 6 yet. For each dimension under 100, weakest first, close its gap in this same run:
+Under 90%, do not go to step 6 yet. For each dimension under 100, weakest first, close its gap in this same run:
 
-- **Requirements gap** that passes the ask/don't-ask test: ask it per *Clarification loop*, up to 4 together, advised.
+- **Requirements gap** that passes the ask/don't-ask test: ask it per *Clarification loop*.
 - **Missing check** (consistency probes, stock lookup, §9): run it now and anchor the findings. A conflict becomes a question.
 - **Missing text** (`_TBD_`, a missing acceptance criterion) that known answers already settle: write it now. If they do not settle it, ask.
 
-Then re-score from the file and repeat. Re-score after every round of answers, never leave an old percentage in place. A progress summary is not a reason to end the turn. The turn may end only when:
+Then re-score from the file and repeat. A progress summary is not a reason to end the turn. The turn may end only when:
 
-1. the PRD is at 90% or more, which means no open question and no unasked doubt; or
+1. the PRD is at 90% or more; or
 2. questions for the user are open and visible in chat, and every check that does not depend on them is done; or
 3. no question, check or edit can raise any dimension. Then the report says why, per dimension.
 
