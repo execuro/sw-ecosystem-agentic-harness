@@ -29,18 +29,21 @@ Implement one feature from its technical spec, under TDD, then hand off to full 
 | any AC | `vendor/shopware/core`, plus `vendor/bin/phpunit` for a PHPUnit AC |
 | an e2e AC | `tests/acceptance/package.json`, `tests/acceptance/playwright.config.ts`, and `tests/acceptance/.env` defining `APP_URL`, `SHOPWARE_ADMIN_USERNAME`, `SHOPWARE_ADMIN_PASSWORD` |
 | an e2e AC | Playwright browsers — the cache directory (`~/.cache/ms-playwright`, or the project-local browsers path). Never `npx playwright install --dry-run`: it reaches the network |
-| a PHPUnit or Jest AC | in the target plugin: `phpunit.xml.dist`, `tests/TestBootstrap.php`, and `jest.admin.config.js` / `jest.storefront.config.js` only for the surface that AC touches |
+| a PHPUnit or Jest AC, **and the target plugin already exists** | in the target plugin: `phpunit.xml.dist`, `tests/TestBootstrap.php`, and `jest.admin.config.js` / `jest.storefront.config.js` only for the surface that AC touches |
 
-An API-only feature never probes Playwright. Anything missing → stop, tell the user to run `/sw-setup` — it is the one place the environment is fixed, and this skill neither invokes nor repairs it. Never mark an AC `partly` for a missing environment.
+**The target plugin does not exist yet, or is new and incomplete:** this is not a missing environment. After the other probes pass, create the skeleton per `reference/plugin-bootstrap.md`, then go on with the first AC in the same run.
+
+An API-only feature never probes Playwright. Anything else missing → stop, tell the user to run `/sw-setup`: it is the one place the environment is fixed, and this skill neither invokes nor repairs it. Never mark an AC `partly` for a missing environment.
 
 **Shopware version — detect once, before spawning anything, never assume** (the first path is also the vendor/ probe above, so read it once): `vendor/shopware/core/composer.json` `version` → `composer.lock` → `composer.json` constraint ("unconfirmed"); PHP from the project runtime (`compose.yaml`, `.ddev/config.yaml`, `Dockerfile`), not the host. State it with evidence in every Agent-tool brief below — implementer spawns, architect escalation, QA e2e runs — so no sub-agent has to re-derive it; a version with no evidence must still be passed on as unconfirmed (e.g. constraint-only), never treated as certain. Unknown → ask the user.
 
 
-Then work through the three reference files in this skill's directory, in order:
+Then work through the reference files in this skill's directory, in order:
 
 | File | When | What it decides |
 | --- | --- | --- |
-| `reference/build-order.md` | before spawning anything | the spec's §3 Parallel groups, the fallback for specs without dependency data, the proven-approach guard, and when to stop a group |
+| `reference/plugin-bootstrap.md` | only when the spec's plugin is new and missing or incomplete | the skeleton to create, how to prove it, and when to stop instead |
+| `reference/build-order.md` | before spawning any AC | the spec's §3 Parallel groups, the fallback for specs without dependency data, the proven-approach guard, and when to stop a group |
 | `reference/delegation.md` | once the build order is known | which agent owns each AC, what every brief must contain, the KB docs rule, and the architect escalation path |
 | `reference/ac-loop.md` | once per acceptance criterion | steps 1-5 — test first, implement, conform, confirm (including running that AC's e2e now), scope check — plus the rules on multi-interface ACs, deviating from the spec, and migrations |
 
