@@ -51,6 +51,13 @@ release.
   uses the place that has Chromium and passes it to `sw-qa-engineer`, which
   runs Playwright there. `sw-setup` checks both places too, without the
   network.
+- **New plugins pass the package check from the start.** Two implemented
+  plugins failed `shopware-cli extension validate` with 28 errors each:
+  no license, author, icon, manufacturer or support links, and descriptions
+  shorter than 150 characters. One also allowed Shopware versions older than
+  the API it used. The *Plugin bootstrap* block of the spec now has a
+  *Package metadata* row and asks for descriptions of 150 to 185 characters
+  and a `shopware/core` lower bound checked against the APIs the spec uses.
 
 ## [0.1.16] - 2026-11-30
 
