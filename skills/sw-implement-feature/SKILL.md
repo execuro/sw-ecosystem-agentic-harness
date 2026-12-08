@@ -44,7 +44,7 @@ Then work through the reference files in this skill's directory, in order:
 | --- | --- | --- |
 | `reference/plugin-bootstrap.md` | only when the spec's plugin is new and missing or incomplete | the skeleton to create, how to prove it, and when to stop instead |
 | `reference/build-order.md` | before spawning any AC | the spec's §3 Parallel groups, the fallback for specs without dependency data, the proven-approach guard, and when to stop a group |
-| `reference/delegation.md` | once the build order is known | which agent owns each AC, what every brief must contain, the KB docs rule, and the architect escalation path, and what to do when the spec is wrong |
+| `reference/delegation.md` | once the build order is known | which agent owns each AC, what every brief must contain, the KB docs rule, the architect escalation path, and what to do when the spec is wrong |
 | `reference/ac-loop.md` | once per acceptance criterion | steps 1-5 — test first, implement, conform, confirm (including running that AC's e2e now), scope check — plus the rules on multi-interface ACs, deviating from the spec, and migrations |
 
 You orchestrate; you do not write feature code yourself.
