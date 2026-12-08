@@ -38,9 +38,9 @@ release.
   authenticated request. It now proves the behaviour on the real request path
   with the real actor. When `sw-implement-feature` finds the spec wrong, it
   blocks only the affected ACs, finishes the others, writes the finding into
-  the spec (decision marked, §5 `[implementation]` line, C-3 `No`, status
-  *In progress*) and ends with the `sw-design-solution` command, which treats
-  the finding first.
+  the spec (decision marked unverified, §5 `[implementation]` row, C-3 `No`)
+  and ends with the `sw-design-solution` command, which treats the finding
+  first, in chat and in the Specs Editor.
 - **Browser tests run where the browsers are.** A spec said "run Playwright in
   the web runtime"; `sw-implement-feature` read it as the web container, found
   no Linux Chromium there and sent the user to `sw-setup`, while Chromium was

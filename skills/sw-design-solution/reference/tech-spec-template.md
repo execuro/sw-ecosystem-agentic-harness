@@ -97,7 +97,7 @@ One line per resolved decision — architect-sourced, clarification-loop-sourced
 
 | # | Topic | Decision | Date | Tag |
 | --- | --- | --- | --- | --- |
-| D-1 | <!-- --> | <!-- --> | YYYY-MM-DD | <!-- [architect] if sourced from sw-shopware-architect, else blank --> |
+| D-1 | <!-- --> | <!-- --> | YYYY-MM-DD | <!-- [architect] if sourced from sw-shopware-architect, [implementation] if written by sw-implement-feature for a decision a test disproved, else blank --> |
 
 ## 6. Open Questions
 
