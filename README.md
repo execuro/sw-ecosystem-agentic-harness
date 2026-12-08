@@ -61,7 +61,7 @@ stops with one line saying so.
 | `status` | read-only; the target agents, what is installed, what drifted, and each agent's `skills_dir` |
 | `plan` | the exact changes, written as a diff; writes nothing |
 | `apply --yes` | performs them |
-| `uninstall --yes` | removes what the lock file records |
+| `uninstall --yes` | removes what the lock file records and lists what it left (see Uninstall) |
 | `guide` | the install protocol, the single source of truth |
 
 Flags: `--agent claude-code|codex|copilot|cursor` (repeatable), `--scope
@@ -216,14 +216,33 @@ no declined rule is forgotten.
 - **It writes atomically.** Every file is written to a temporary file and
   renamed, so an interrupted run cannot truncate your settings.
 
-Undo everything with:
+### Uninstall
 
 ```bash
 npx -y @execuro-sw-ecosystem/sw-ecosystem-agentic-harness@latest uninstall --yes
 ```
 
-It removes exactly what the lock file at `var/sw-ai-sdk/harness.lock.json` records,
-keeps anything you hand-edited, and tells you what it kept.
+It removes exactly what the lock file at `var/sw-ai-sdk/harness.lock.json`
+records, keeps anything you hand-edited and tells you what it kept. A full
+uninstall also removes the lock, the anchored target agents, the `sw-setup`
+note of declined editors and the then-empty `var/sw-ai-sdk/`. Empty `.claude/`,
+`.codex/`, `.github/`, `.vscode/`, `.cursor/` and `.agents/` stay.
+
+`--agent <a>` (repeatable) removes only that agent's skills, sub-agents and
+config. A shared entry — a `.mcp.json` server, a permission rule, a router
+block — goes when the last agent that uses it is removed. A lock written by an
+older version has no such record, so under `--agent` its shared entries stay
+and are reported.
+
+It never deletes what it did not install, and lists it as `left_in_place`
+(also in `--json`):
+
+- the Specs Editor and Tender Discovery Tool skills, with the exact
+  `npx -y @execuro-sw-ecosystem/<package>@latest uninstall-skill --target <skills dir>`
+  to remove them;
+- the `.gitignore` lines `sw-setup` added;
+- `tests/acceptance/` and `docs/project-wiki/`;
+- shared config another agent still uses.
 
 ### From a skill
 

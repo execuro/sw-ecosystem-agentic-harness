@@ -7,8 +7,28 @@ release.
 
 ## [Unreleased]
 
+### Added
+
+- **Uninstall tells you what it left.** `uninstall --yes` now lists, in the
+  summary and as `left_in_place` in `--json`, what it does not own: the Specs
+  Editor and Tender Discovery Tool skills (with the exact `uninstall-skill`
+  command), the `.gitignore` lines `sw-setup` added, `tests/acceptance/`,
+  `docs/project-wiki/` and shared config another agent still uses. It never
+  deletes or edits them. README and `guide` have an *Uninstall* section, and
+  `guide` now states the real number of skills and sub-agents.
+
 ### Fixed
 
+- **`uninstall --agent <a>` no longer removes shared config another agent
+  still uses.** It reverted the shared `.mcp.json` entries, permission rules,
+  hook registrations and router blocks of every agent, and dropped the other
+  agents' files from the lock. The lock now records which agents use each shared entry; removing one agent
+  removes the entry only when no other agent uses it. A lock written by an
+  older version is kept and reported under `--agent`, and removed by a full
+  uninstall.
+- **A full uninstall leaves no `var/sw-ai-sdk/`.** The `sw-setup` note of
+  declined editors and the anchored target agents kept the directory alive;
+  both are removed with the lock.
 - **Chat runs of the design skills keep asking until the document is ready.**
   Only editor mode had a rule for a run that ends below readiness, so in a chat
   run, above all on Codex, `sw-design-requirements` and `sw-design-solution`

@@ -155,6 +155,8 @@ test('uninstall --agent removes one host and leaves the others installed', () =>
     assert.equal(exists(root, '.codex/agents/sw-qa-engineer.toml'), false);
     assert.ok(exists(root, '.claude/agents/sw-qa-engineer.md'));
     assert.ok(readLock(root), 'the lock must survive a partial uninstall');
+    assert.ok(readJson(root, '.mcp.json').mcpServers, 'shared config must survive another agent leaving');
+    assert.ok(readJson(root, '.claude/settings.json').hooks, 'claude-code hooks must survive');
   } finally { cleanup(root); }
 });
 
