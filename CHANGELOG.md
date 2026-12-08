@@ -39,8 +39,9 @@ release.
   with the real actor. When `sw-implement-feature` finds the spec wrong, it
   blocks only the affected ACs, finishes the others, writes the finding into
   the spec (decision marked unverified, §5 `[implementation]` row, C-3 `No`,
-  header status *In progress* with the confidence recomputed) and ends with the `sw-design-solution` command, which treats the finding
-  first, in chat and in the Specs Editor.
+  header status *In progress* with the confidence recomputed) and ends with
+  the `sw-design-solution` command, which treats the finding first, in chat
+  and in the Specs Editor.
 ### Added
 
 - **`sw-feature-status` skill.** One read-only table of every feature in
