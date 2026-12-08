@@ -23,7 +23,5 @@ The correction is not made here, but the run does not end at once and the findin
 
 1. **Block only what is affected:** the AC, every AC that depends on it, and every AC that uses the same wrong decision. Leave its failing test in place, it is the proof the correction must satisfy.
 2. **Finish the rest.** Every other AC, started or not, goes through its full loop to green, e2e included. Never leave an unaffected AC half built.
-3. **Record the finding in the spec**, the only edits allowed besides status tags: append `(unverified: disproved by AC-n, see D-n)` to the wrong §2 decision; add the §5 line `D-n` tagged `[implementation]` with what was expected, what happened, the failing test and the `vendor/` file:line; set C-3 to `No`, recompute the confidence, and set the status to `In progress`. Do not write the new solution.
+3. **Record the finding in the spec**, the only edits allowed besides status tags: mark the wrong §2 decision with the unverified marker that `sw-design-solution` already uses (*Research and evidence* rule 3), with the reason `disproved by AC-n, see D-n`; add the §5 row with the next free `D-n` id, tagged `[implementation]`, with what was expected, what happened, the failing test and the `vendor/` file:line; set C-3 to `No`. Leave status and confidence to `sw-design-solution`, and do not write the new solution.
 4. **Report once:** ACs passed, ACs blocked and why, and as the last line `Next: sw-design-solution <spec path>` (in Codex `$sw-design-solution <spec path>`). Do not run `sw-verify-feature` while an AC is blocked.
-
-A later run on the corrected spec skips `[done]` ACs unless the correction touches them, and starts from the blocked AC's failing test.
