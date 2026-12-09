@@ -10,14 +10,15 @@ release.
 ### Changed
 
 - **`uninstall` removes the whole harness, not only what the lock records.** It
-  deletes, even if you edited them, the folders the install created (the
-  outermost, whole; recorded in the lock's `created_dirs`), the files and config
-  entries it wrote into folders that already existed, the Specs Editor and Tender
-  Discovery Tool skills, the tool state and temp files `specs/.editor/`,
+  deletes, even if you edited them, the `sw-*` folders the install created
+  (whole; recorded in the lock's `created_dirs`), the files and config entries it
+  wrote into shared folders (a shared folder the install created goes only once
+  it is empty; `.agents`, `.claude`, `.codex`, `.cursor`, `.github` and `.vscode`
+  are never removed), the Specs Editor and Tender Discovery Tool skills, the tool state and temp files `specs/.editor/`,
   `specs/.rfp/`, `var/verification-screenshots/` and `var/sw-ai-sdk/tender/`, and,
   on a run without errors, the lock, the targets file and `sw-setup`'s note. After
   an error the lock keeps only what failed. With no lock it removes nothing.
-  Kept and listed under `kept`: nothing at or under a symlink (a created folder
+  Kept and listed under `kept`: nothing at or under a symlink (a `sw-*` folder
   holding one stays whole), files that were there before install (the lock's
   `foreign`), and a config file that is no longer valid JSON or now uses JSONC.
   Rule arrays the install created are removed again. It never touches `specs/`

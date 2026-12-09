@@ -224,8 +224,10 @@ npx -y @execuro-sw-ecosystem/sw-ecosystem-agentic-harness@latest uninstall --yes
 
 It needs the lock at `var/sw-ai-sdk/harness.lock.json`; without one it removes
 nothing. It removes the harness for every agent at once, even what you edited:
-the folders the install created (whole, whatever you added inside), the files
-and config entries it wrote into folders that already existed, the Specs Editor
+the `sw-*` folders the install created (whole, whatever you added inside), the
+files and config entries it wrote into shared folders (a shared folder the
+install created goes only once empty; `.agents`, `.claude`, `.codex`,
+`.cursor`, `.github` and `.vscode` are never removed), the Specs Editor
 and Tender Discovery Tool skills, the tool state and temp files
 (`specs/.editor/`, `specs/.rfp/`, `var/verification-screenshots/`,
 `var/sw-ai-sdk/tender/`) and, on a run without errors, the lock, the targets
@@ -233,7 +235,7 @@ file and `sw-setup`'s note. After an error the lock keeps only what failed, so a
 re-run resumes.
 
 Kept and listed under `kept` (in `--json`; grouped by reason in the summary):
-nothing at or under a symlink is removed or rewritten, a created folder holding
+nothing at or under a symlink is removed or rewritten, a `sw-*` folder holding
 a symlink stays whole, a file that was there before install stays, and so does
 a config file that is no longer valid JSON or now uses JSONC. What it never
 touches, and what it lists as `left_in_place`, is in `guide` (step 6).

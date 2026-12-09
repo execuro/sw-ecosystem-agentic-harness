@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  ALL_AGENT_FLAGS, ALL_MARKERS, cleanup, exists, hostRepo, parse, readJson, readLock, readText, run, snapshot,
+  ALL_AGENT_FLAGS, ALL_MARKERS, cleanup, exists, hostRepo, keptFiles, parse, readJson, readLock, readText, run, snapshot,
 } from './helpers.mjs';
 
 const USER_FILES = {
@@ -28,7 +28,7 @@ test('a full round trip restores the repository', () => {
     run(['apply', '--yes', ...ALL_AGENT_FLAGS, '--root', root]);
     const body = parse(run(['uninstall', '--yes', '--root', root]));
     assert.equal(body.summary.failed, 0);
-    assert.deepEqual(body.kept, []);
+    assert.deepEqual(keptFiles(body.kept), []);
 
     const after = snapshot(root);
     // Non-JSON formats come back byte for byte.
@@ -84,7 +84,7 @@ test('an edited harness file is removed with the rest', () => {
     const target = join(root, '.claude', 'agents', 'sw-qa-engineer.md');
     writeFileSync(target, 'mine now\n');
     const body = parse(run(['uninstall', '--yes', '--root', root]));
-    assert.deepEqual(body.kept, []);
+    assert.deepEqual(keptFiles(body.kept), []);
     assert.equal(exists(root, '.claude/agents/sw-qa-engineer.md'), false);
   } finally { cleanup(root); }
 });
@@ -100,7 +100,7 @@ test('a fence written with CRLF round-trips — line-ending style is not hand-ed
     run(['apply', '--yes', ...ALL_AGENT_FLAGS, '--root', root]);
     assert.match(readFileSync(join(root, 'AGENTS.md'), 'utf8'), /\r\n/, 'the fixture stayed CRLF');
     const body = parse(run(['uninstall', '--yes', '--root', root]));
-    assert.deepEqual(body.kept, []);
+    assert.deepEqual(keptFiles(body.kept), []);
     assert.equal(readText(root, 'AGENTS.md'), '# my notes\r\n\r\nProject uses pnpm.\r\n');
   } finally { cleanup(root); }
 });
@@ -112,7 +112,7 @@ test('a hand-edited managed fence is removed', () => {
     const file = join(root, 'AGENTS.md');
     writeFileSync(file, readFileSync(file, 'utf8').replace('## Shopware project knowledge', '## My heading'));
     const body = parse(run(['uninstall', '--yes', '--root', root]));
-    assert.deepEqual(body.kept, []);
+    assert.deepEqual(keptFiles(body.kept), []);
     assert.equal(exists(root, 'AGENTS.md'), false);
   } finally { cleanup(root); }
 });
