@@ -7,6 +7,8 @@ release.
 
 ## [Unreleased]
 
+## [0.1.17] - 2026-12-09
+
 ### Changed
 
 - **`uninstall` removes the whole harness, not only what the lock records.** It
