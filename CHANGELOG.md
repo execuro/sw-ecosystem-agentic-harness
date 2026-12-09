@@ -7,8 +7,48 @@ release.
 
 ## [Unreleased]
 
+### Changed
+
+- **`uninstall` removes the whole harness, not only what the lock records.** It
+  deletes, even if you edited them, the `sw-*` folders the install created
+  (whole; recorded in the lock's `created_dirs`), the files and config entries it
+  wrote into shared folders (a shared folder the install created goes only once
+  it is empty; `.agents`, `.claude`, `.codex`, `.cursor`, `.github` and `.vscode`
+  are never removed), the Specs Editor and Tender Discovery Tool skills, the tool state and temp files `specs/.editor/`,
+  `specs/.rfp/`, `var/verification-screenshots/` and `var/sw-ai-sdk/tender/`, and,
+  on a run without errors, the lock, the targets file and `sw-setup`'s note. After
+  an error the lock keeps only what failed. With no lock it removes nothing.
+  Kept and listed under `kept`: nothing at or under a symlink (a `sw-*` folder
+  holding one stays whole), files that were there before install (the lock's
+  `foreign`), and a config file that is no longer valid JSON or now uses JSONC.
+  Rule arrays the install created are removed again. It never touches `specs/`
+  documents, `docs/project-wiki/`, `tests/acceptance/`, plugin code and test
+  scaffolds, `.gitignore` lines or anything else under `var/`. The `--json` body
+  adds `purged`, `pruned_dirs` and `left_in_place`; the human output adds "Also
+  removed" and "Kept".
+- **BREAKING: `uninstall` no longer takes `--agent`; it removes the harness for every agent at once.**
+  The refusal message now reads "unknown option --agent: uninstall covers every agent; nothing was removed".
+- **`apply` never writes through a symlink.** A symlinked target or folder on its path is reported as a conflict and recorded as the user's; a symlinked `CLAUDE.md` sends Claude Code's block to `AGENTS.md`. Nothing at or under a symlink is removed or rewritten by `uninstall`; such paths, the lock included, are listed as kept.
+- **Locks from v0.1.16 or older have no `created_dirs`.** Removing such an install
+  can leave empty top-level folders (`.agents`, `.codex`, `.cursor`, `.vscode`) and
+  an empty `"deny": []` in `.claude/settings.json`; remove them by hand.
+- **Projects that ran `uninstall --agent` with an earlier version:** that run
+  reverted every agent's config entries and dropped the other agents' files
+  from the lock, so `uninstall --yes` cannot remove those files. To remove the
+  harness completely, delete by hand: the `sw-*` skill directories under
+  `.claude/skills/`, `.agents/skills/`, `.github/skills/` and `.cursor/skills/`;
+  the `sw-*` agent files (`.md`, `.toml` or `.agent.md`) under `.claude/agents/`,
+  `.codex/agents/`, `.github/agents/` and `.cursor/agents/`;
+  `.claude/hooks/sw-knowledge-routing.mjs`, `.codex/hooks/sw-knowledge-routing.mjs`
+  and `.cursor/rules/sw-shopware-knowledge.mdc`. A router block an older version wrote
+  through a symlinked `CLAUDE.md` is now kept as "symlink" on uninstall; remove
+  it by hand.
+
 ### Fixed
 
+- **Counts match what ships.** `guide` and the README name 11 skills and
+  8 sub-agents (Codex and Copilot adapters included).
+- **A full uninstall leaves no `var/sw-ai-sdk/` of its own.**
 - **Chat runs of the design skills keep asking until the document is ready.**
   Only editor mode had a rule for a run that ends below readiness, so in a chat
   run, above all on Codex, `sw-design-requirements` and `sw-design-solution`
