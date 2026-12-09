@@ -7,6 +7,16 @@ release.
 
 ## [Unreleased]
 
+## [0.1.18] - 2026-12-09
+
+### Changed
+
+- Released from `master` after pull request #14 was merged. 0.1.17 was tagged on
+  the `feat/uninstall-scope` branch and its release commit never reached
+  `master`; 0.1.18 carries the same changes with the version files on `master`.
+
+## [0.1.17] - 2026-12-09
+
 ### Changed
 
 - **`uninstall` removes the whole harness, not only what the lock records.** It
