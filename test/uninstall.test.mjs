@@ -77,16 +77,15 @@ test('a container we did not create is kept', () => {
   } finally { cleanup(root); }
 });
 
-test('a hand-edited file is kept and reported, never deleted', () => {
+test('an edited harness file is removed with the rest', () => {
   const root = hostRepo({ dirs: ALL_MARKERS });
   try {
     run(['apply', '--yes', ...ALL_AGENT_FLAGS, '--root', root]);
     const target = join(root, '.claude', 'agents', 'sw-qa-engineer.md');
     writeFileSync(target, 'mine now\n');
     const body = parse(run(['uninstall', '--yes', '--root', root]));
-    assert.ok(body.kept.some((k) => k.target === '.claude/agents/sw-qa-engineer.md'));
-    assert.equal(readFileSync(target, 'utf8'), 'mine now\n');
-    assert.match(body.next_step, /kept/);
+    assert.deepEqual(body.kept, []);
+    assert.equal(exists(root, '.claude/agents/sw-qa-engineer.md'), false);
   } finally { cleanup(root); }
 });
 
@@ -106,15 +105,15 @@ test('a fence written with CRLF round-trips — line-ending style is not hand-ed
   } finally { cleanup(root); }
 });
 
-test('a hand-edited managed fence is kept', () => {
+test('a hand-edited managed fence is removed', () => {
   const root = hostRepo({ dirs: ALL_MARKERS });
   try {
     run(['apply', '--yes', ...ALL_AGENT_FLAGS, '--root', root]);
     const file = join(root, 'AGENTS.md');
     writeFileSync(file, readFileSync(file, 'utf8').replace('## Shopware project knowledge', '## My heading'));
     const body = parse(run(['uninstall', '--yes', '--root', root]));
-    assert.ok(body.kept.some((k) => k.target === 'AGENTS.md'));
-    assert.match(readText(root, 'AGENTS.md'), /## My heading/);
+    assert.deepEqual(body.kept, []);
+    assert.equal(exists(root, 'AGENTS.md'), false);
   } finally { cleanup(root); }
 });
 
@@ -147,20 +146,19 @@ test('a lock from an unknown content version is refused with an upgrade hint', (
   } finally { cleanup(root); }
 });
 
-test('uninstall --agent is refused, in both outputs, and the project is unchanged', () => {
+test('uninstall --agent is an unknown option: exit 2 and the project is unchanged', () => {
   const root = hostRepo({ dirs: ALL_MARKERS });
   try {
     run(['apply', '--yes', ...ALL_AGENT_FLAGS, '--root', root]);
     const before = snapshot(root);
-    const args = ['uninstall', '--yes', '--agent', 'codex', '--root', root];
-    const json = run(args);
-    assert.notEqual(json.code, 0);
-    const body = parse(json);
-    assert.equal(body.ok, false);
-    assert.match(body.error, /every agent.*use `agents`/);
-    const human = run(args, { json: false });
-    assert.notEqual(human.code, 0);
-    assert.match(human.stderr + human.stdout, /every agent/);
+    for (const value of ['codex', 'bogus']) {
+      const r = run(['uninstall', '--yes', '--agent', value, '--root', root]);
+      assert.equal(r.code, 2);
+      assert.match(parse(r).error, /unknown option --agent/);
+    }
+    const human = run(['uninstall', '--yes', '--agent', 'codex', '--root', root], { json: false });
+    assert.equal(human.code, 2);
+    assert.match(human.stderr + human.stdout, /unknown option --agent/);
     assert.deepEqual(snapshot(root), before);
   } finally { cleanup(root); }
 });
@@ -179,14 +177,5 @@ test('apply after uninstall reinstalls cleanly', () => {
     delete first['.sw-ai-sdk/sw-ecosystem-agentic-harness.json'];
     delete second['.sw-ai-sdk/sw-ecosystem-agentic-harness.json'];
     assert.deepEqual(second, first);
-  } finally { cleanup(root); }
-});
-
-test('uninstall --agent bogus gets the same refusal as a valid id', () => {
-  const root = hostRepo({ dirs: ALL_MARKERS });
-  try {
-    const r = run(['uninstall', '--yes', '--agent', 'bogus', '--root', root]);
-    assert.notEqual(r.code, 0);
-    assert.match(parse(r).error, /every agent.*use `agents`/);
   } finally { cleanup(root); }
 });

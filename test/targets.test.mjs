@@ -122,12 +122,12 @@ test('the TTY picker anchors its choice', async () => {
   } finally { cleanup(root); }
 });
 
-test('uninstall removes the anchored targets file; --agent is refused and leaves it', () => {
+test('uninstall removes the anchored targets file; --agent exits 2 and leaves it', () => {
   const root = shopwareRepo({ dirs: ['.claude', '.codex'] });
   try {
     run(['agents', '--agent', 'claude-code', '--agent', 'codex', '--root', root]);
     run(['apply', '--yes', '--root', root]);
-    assert.notEqual(run(['uninstall', '--yes', '--agent', 'codex', '--root', root]).code, 0);
+    assert.equal(run(['uninstall', '--yes', '--agent', 'codex', '--root', root]).code, 2);
     assert.deepEqual(readJson(root, VAR_FILE).agents, ['claude-code', 'codex']);
     run(['uninstall', '--yes', '--root', root]);
     assert.equal(exists(root, VAR_FILE), false);

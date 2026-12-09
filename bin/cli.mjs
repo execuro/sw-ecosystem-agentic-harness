@@ -50,15 +50,16 @@ const USAGE = `usage: sw-ecosystem-agentic-harness <command> [options]
   exit 2 with the four "... install --agent <a>" commands as help. An
   explicit choice is anchored on the first install. status reports only the
   anchored agents when there are any; uninstall always covers every agent
-  and prunes them from the anchored targets; it refuses --agent.
+  and prunes them from the anchored targets.
 
   --scope defaults to project: nothing is written under your home directory
   unless you ask for it. --root defaults to the current directory.
 
   The two optional visual editors (Specs Editor, Tender Discovery Tool) are
-  not this CLI's business: each ships its own skill inside its own npm
-  package, and the sw-setup skill offers, installs, updates and removes
-  them.
+  not installed by this CLI: each ships its own skill inside its own npm
+  package, and the sw-setup skill offers, installs and updates them.
+  uninstall deletes their skills, with the tool state and temp files; run it
+  with a lock present (see guide, step 6).
 
   --json      print the result object instead of the human summary
   --verbose   include the per-file detail --json carries
