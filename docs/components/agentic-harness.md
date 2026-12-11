@@ -12,8 +12,8 @@ The `sw-*` skills and sub-agents, and the installer that writes them into your
 coding agents. It is the entry point of the SDK.
 {: .fs-6 .fw-300 }
 
-npm: `@execuro-sw-ecosystem/sw-ecosystem-agentic-harness` ·
-Source: [execuro/sw-ecosystem-agentic-harness](https://github.com/execuro/sw-ecosystem-agentic-harness)
+- npm: `@execuro-sw-ecosystem/sw-ecosystem-agentic-harness`
+- Source: [execuro/sw-ecosystem-agentic-harness](https://github.com/execuro/sw-ecosystem-agentic-harness)
 
 <details open markdown="block">
   <summary>On this page</summary>

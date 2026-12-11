@@ -12,8 +12,8 @@ Review a PRD or a tech spec on a local page instead of in a wall of chat.
 Optional.
 {: .fs-6 .fw-300 }
 
-npm: `@execuro-sw-ecosystem/sw-specs-editor` ·
-Source: [execuro/sw-specs-editor](https://github.com/execuro/sw-specs-editor)
+- npm: `@execuro-sw-ecosystem/sw-specs-editor`
+- Source: [execuro/sw-specs-editor](https://github.com/execuro/sw-specs-editor)
 
 <details open markdown="block">
   <summary>On this page</summary>

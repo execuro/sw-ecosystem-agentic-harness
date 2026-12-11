@@ -12,8 +12,8 @@ Work through a client tender on one live page: confirm scope, answer the
 client's questions and export the response workbook. Optional.
 {: .fs-6 .fw-300 }
 
-npm: `@execuro-sw-ecosystem/sw-tender-discovery-tool` ·
-Source: [execuro/sw-tender-discovery-tool](https://github.com/execuro/sw-tender-discovery-tool)
+- npm: `@execuro-sw-ecosystem/sw-tender-discovery-tool`
+- Source: [execuro/sw-tender-discovery-tool](https://github.com/execuro/sw-tender-discovery-tool)
 
 <details open markdown="block">
   <summary>On this page</summary>

@@ -12,9 +12,9 @@ A read-only, offline MCP server that lets a coding agent `ls`, `grep` and `cat`
 a curated Shopware knowledge base without leaving its session.
 {: .fs-6 .fw-300 }
 
-npm: `@execuro-sw-ecosystem/sw-dev-knowledge-base-mcp` ·
-MCP Registry: `io.github.execuro/sw-dev-knowledge-base-mcp` ·
-Source: [execuro/sw-dev-kb-factory](https://github.com/execuro/sw-dev-kb-factory)
+- npm: `@execuro-sw-ecosystem/sw-dev-knowledge-base-mcp`
+- MCP Registry: `io.github.execuro/sw-dev-knowledge-base-mcp`
+- Source: [execuro/sw-dev-kb-factory](https://github.com/execuro/sw-dev-kb-factory)
 
 <details open markdown="block">
   <summary>On this page</summary>
