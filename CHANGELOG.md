@@ -7,6 +7,17 @@ release.
 
 ## [Unreleased]
 
+### Added
+
+- **Documentation site for the Shopware AI SDK in `docs/`.** A Jekyll site
+  (just-the-docs theme) for GitHub Pages with Home, Quick start, Installation &
+  setup, Your first feature, Joining a project, Concepts, Security & data,
+  Update, Uninstallation, Troubleshooting and Reference pages, one page for each
+  of the four components, and five diagrams generated from
+  `docs/_diagrams/diagrams.mjs` kept as editable
+  `.excalidraw` sources next to the exported SVG. The README now summarises
+  and links to it. The `@latest` pin test also covers `docs/`.
+
 ## [0.1.18] - 2026-12-09
 
 ### Changed
