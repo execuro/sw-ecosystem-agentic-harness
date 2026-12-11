@@ -29,6 +29,8 @@ test('every npx invocation of this package is pinned to @latest', () => {
     // there outlives every upgrade.
     join(PKG_ROOT, 'project', 'entry', 'router.md'),
     ...markdownFiles(join(PKG_ROOT, 'skills')),
+    // The documentation site is what users copy install commands from.
+    ...markdownFiles(join(PKG_ROOT, 'docs')),
   ];
   const escaped = PKG_NAME.replace(/[/@]/g, '\\$&');
   // An `npx` invocation of this package: the bin form (`npx -y <pkg> ...`,
