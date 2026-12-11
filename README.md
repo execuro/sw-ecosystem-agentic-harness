@@ -132,17 +132,30 @@ cap, so the gate is mechanical rather than a review habit.
 
 The site in `docs/` documents the whole Shopware AI SDK and lives here until
 the `sw-ai-sdk-suite` monorepo exists. It is built by GitHub Pages with the
-[just-the-docs](https://just-the-docs.com) theme. Preview it locally with:
+[just-the-docs](https://just-the-docs.com) theme. Preview it locally with
+Ruby 3.3 (the `github-pages` gem does not run on Ruby 4):
 
 ```bash
-cd docs && bundle install && bundle exec jekyll serve
+cd docs && bundle install && bundle exec jekyll build --baseurl "" && ruby -run -e httpd _site -p 4000
 ```
+
+Then open <http://localhost:4000/>. Use `jekyll
+build` rather than `jekyll serve`: in our tests `serve` left the links between
+pages pointing at `.md` files.
 
 Diagrams live in `docs/assets/diagrams/` as an editable `.excalidraw` source
 next to the `.svg` the pages embed. Both are generated from the layouts in
 `docs/_diagrams/diagrams.mjs` with `node docs/_diagrams/generate.mjs`. A
 diagram refined by hand in Excalidraw is exported to SVG under the same name
 and removed from `diagrams.mjs`, so a later run does not overwrite it.
+
+To move the site into `sw-ai-sdk-suite`, copy `docs/` as it is. The
+repository's name and address appear only in `docs/_config.yml` (`baseurl`,
+`aux_links`, `gh_edit_repository`, `footer_content`) and in a few links to this
+repository's issues, changelog and security policy
+(`grep -rn "github.com/execuro" docs`). Update those, and the pages that name
+the `@execuro-sw-ecosystem/*` packages once they are published under the new
+scope.
 
 ## Licence
 

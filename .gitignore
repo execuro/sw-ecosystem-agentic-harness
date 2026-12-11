@@ -1,3 +1,7 @@
 node_modules/
 *.tgz
 .sw-ai-sdk/
+docs/_site/
+docs/.jekyll-cache/
+docs/Gemfile.lock
+docs/vendor/
