@@ -1,14 +1,15 @@
 ---
-title: Reference
-nav_order: 12
+title: Installer CLI
+parent: Reference
+nav_order: 1
 description: Every installer command, flag and exit code, and every file and setting the installer writes.
 ---
 
-# Reference
+# Installer CLI
 {: .no_toc }
 
 Everything the installer does, for lookup. For the install path itself, see
-[Installation & setup](installation.md).
+[Installation & setup](../setup/installation.md).
 {: .fs-6 .fw-300 }
 
 <details open markdown="block">
@@ -35,7 +36,7 @@ npx -y @execuro-sw-ecosystem/sw-ecosystem-agentic-harness@latest <command> [flag
 | `status` | The target agents, what is installed, what drifted, and each agent's `skills_dir` | no |
 | `plan` | The exact changes, written as a diff | no |
 | `apply --yes` | Performs them. The scriptable name of `install`, for re-runs and repairs | yes |
-| `uninstall --yes` | Removes the SDK. See [Uninstallation](uninstallation.md) | yes |
+| `uninstall --yes` | Removes the SDK. See [Uninstallation](../setup/uninstallation.md) | yes |
 | `guide` | Prints the install protocol, the single source of truth for skills and agents | no |
 
 ### Flags
@@ -69,7 +70,7 @@ commands on every error. **Anything that parses the output must pass
 
 ## What the installer writes
 
-![What the installer writes into the repository, per coding agent](assets/diagrams/what-it-writes.svg)
+![What the installer writes into the repository, per coding agent](../assets/diagrams/what-it-writes.svg)
 
 | Coding agent | Skills | Sub-agents | MCP servers | Settings |
 | --- | --- | --- | --- | --- |

@@ -1,6 +1,7 @@
 ---
 title: Troubleshooting
-nav_order: 11
+parent: Install & maintain
+nav_order: 4
 description: What conflicts, drift and manual steps mean, and how to fix the common install problems.
 ---
 

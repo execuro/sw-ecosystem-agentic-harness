@@ -1,6 +1,7 @@
 ---
 title: Installation & setup
-nav_order: 4
+parent: Install & maintain
+nav_order: 1
 description: Prerequisites, the install command, choosing coding agents, and how sw-setup completes the environment.
 ---
 
@@ -9,7 +10,7 @@ description: Prerequisites, the install command, choosing coding agents, and how
 
 One installer sets up the whole SDK: the Agentic Harness installer, run with
 `npx`. This page is the path, in the order you meet it. Every command, flag and
-file is listed in [Reference](reference.md).
+file is listed in [Installer CLI](../reference/installer.md).
 {: .fs-6 .fw-300 }
 
 <details open markdown="block">
@@ -38,7 +39,7 @@ install and tells you what is missing.
 
 ## How an install runs
 
-![How the installer runs, from npx install to a ready environment](assets/diagrams/install-flow.svg)
+![How the installer runs, from npx install to a ready environment](../assets/diagrams/install-flow.svg)
 
 1. **Install** with one command. Optionally look first with `status` or `plan`.
 2. The installer **resolves which coding agents** to write into.
@@ -98,7 +99,7 @@ target.
 
 ## What it writes
 
-![What the installer writes into the repository, per coding agent](assets/diagrams/what-it-writes.svg)
+![What the installer writes into the repository, per coding agent](../assets/diagrams/what-it-writes.svg)
 
 | Coding agent | Skills | Sub-agents | MCP servers | Settings |
 | --- | --- | --- | --- | --- |
@@ -113,7 +114,7 @@ the knowledge base and the project wiki instead of guessing.
 
 The router block, the research hook, the MCP servers, the permission rules,
 the lock file and what the installer never does are described in
-[Reference](reference.md#what-the-installer-writes).
+[Installer CLI](../reference/installer.md#what-the-installer-writes).
 
 ## Restart your coding agent
 

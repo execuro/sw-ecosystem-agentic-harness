@@ -1,51 +1,13 @@
 ---
-title: Concepts
-nav_order: 6
-description: The ideas behind the Shopware AI SDK and a glossary of the words the skills use.
+title: Glossary
+parent: Reference
+nav_order: 2
+description: The words the Shopware AI SDK skills use in their documents and reports.
 ---
 
-# Concepts
-{: .no_toc }
+# Glossary
 
-The few ideas that explain how the SDK behaves, and a glossary of the words you
-will meet in its documents and reports.
-{: .fs-6 .fw-300 }
-
-<details open markdown="block">
-  <summary>On this page</summary>
-  {: .text-delta }
-1. TOC
-{:toc}
-</details>
-
-## How it works
-
-**Skills do the work, sub-agents bring the expertise.** A skill is a procedure
-your coding agent follows, such as `sw-design-solution`. Inside it, the skill
-hands specialist tasks to sub-agents: a product manager, an architect, a QA
-engineer, a storefront, backend or administration developer.
-
-**Documents are the contract between steps.** Each step reads the previous
-document and writes its own, all in `specs/` of your project. The PRD says what
-to build, the spec says how, the verification report says whether it was done.
-Because they are plain Markdown files in the repository, you can review them,
-edit them and commit them like code.
-
-**Readiness gates.** A step only hands over to the next when its document is
-ready: a PRD at 90% confidence, a spec at 5 of 5 criteria. Below that, the agent
-keeps asking you questions instead of guessing.
-
-**Look it up, do not guess.** Agents answer questions about stock Shopware from
-the Dev Knowledgebase, questions about your features from the project wiki, and
-questions about architecture from guidelines and ADRs. A short block in each
-agent's entry file, and a hook for research sub-agents, enforce this even
-outside the skills.
-
-**Shopware's own tools.** Every console command and build goes through
-`shopware-cli`, and code is checked with Shopware's own linters and static
-analysis as it is written.
-
-## Glossary
+The words you will meet in the skills' documents and reports.
 
 | Term | Meaning |
 | --- | --- |

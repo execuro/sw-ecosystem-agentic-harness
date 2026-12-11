@@ -35,14 +35,14 @@ neither writes anything.
 
 | Guide | What it covers |
 | --- | --- |
-| [Quick start](https://execuro.github.io/sw-ecosystem-agentic-harness/quick-start.html) | Install in one command and check it worked |
-| [Your first feature](https://execuro.github.io/sw-ecosystem-agentic-harness/your-first-feature.html) | The daily loop, from a briefing to tested code and a wiki page |
-| [Installation & setup](https://execuro.github.io/sw-ecosystem-agentic-harness/installation.html) | Prerequisites, the install, `sw-setup` |
-| [Update](https://execuro.github.io/sw-ecosystem-agentic-harness/update.html) | Keeping the harness, the MCP servers and the optional editors current |
-| [Uninstallation](https://execuro.github.io/sw-ecosystem-agentic-harness/uninstallation.html) | What `uninstall` removes and what it keeps |
+| [Quick start](https://execuro.github.io/sw-ecosystem-agentic-harness/get-started/quick-start.html) | Install in one command and check it worked |
+| [Your first feature](https://execuro.github.io/sw-ecosystem-agentic-harness/get-started/your-first-feature.html) | The daily loop, from a briefing to tested code and a wiki page |
+| [Installation & setup](https://execuro.github.io/sw-ecosystem-agentic-harness/setup/installation.html) | Prerequisites, the install, `sw-setup` |
+| [Update](https://execuro.github.io/sw-ecosystem-agentic-harness/setup/update.html) | Keeping the harness, the MCP servers and the optional editors current |
+| [Uninstallation](https://execuro.github.io/sw-ecosystem-agentic-harness/setup/uninstallation.html) | What `uninstall` removes and what it keeps |
 | [Components](https://execuro.github.io/sw-ecosystem-agentic-harness/components/) | The four packages of the SDK, one page each |
-| [Troubleshooting](https://execuro.github.io/sw-ecosystem-agentic-harness/troubleshooting.html) | Conflicts, drift and manual steps |
-| [Reference](https://execuro.github.io/sw-ecosystem-agentic-harness/reference.html) | Every command, flag and file the installer writes |
+| [Troubleshooting](https://execuro.github.io/sw-ecosystem-agentic-harness/setup/troubleshooting.html) | Conflicts, drift and manual steps |
+| [Installer CLI](https://execuro.github.io/sw-ecosystem-agentic-harness/reference/installer.html) | Every command, flag and file the installer writes |
 
 ## What it ships
 
@@ -75,7 +75,7 @@ installs and updates the editors.
 
 Flags: `--agent claude-code|codex|copilot|cursor` (repeatable), `--scope
 project|user`, `--root <path>`, `--yes`, `--json`, `--verbose`. Details in
-[Installation & setup](https://execuro.github.io/sw-ecosystem-agentic-harness/reference.html#commands).
+[Installer CLI](https://execuro.github.io/sw-ecosystem-agentic-harness/reference/installer.html#commands).
 
 ## Uninstall
 
@@ -85,7 +85,7 @@ npx -y @execuro-sw-ecosystem/sw-ecosystem-agentic-harness@latest uninstall --yes
 
 It needs the lock file the install wrote, and never touches your `specs/`
 documents, project wiki, acceptance tests or plugin code. See
-[Uninstallation](https://execuro.github.io/sw-ecosystem-agentic-harness/uninstallation.html).
+[Uninstallation](https://execuro.github.io/sw-ecosystem-agentic-harness/setup/uninstallation.html).
 
 ## Working on the package
 

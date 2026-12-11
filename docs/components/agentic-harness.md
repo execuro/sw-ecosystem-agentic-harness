@@ -100,4 +100,4 @@ never overwrites a file it did not install or a file you edited.
 | `guide` | The install protocol that skills follow |
 
 Every command, flag and file is described in
-[Installation & setup](../installation.md).
+[Installation & setup](../setup/installation.md).

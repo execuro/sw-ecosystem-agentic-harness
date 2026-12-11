@@ -115,7 +115,7 @@ The tool binds only to `127.0.0.1`. `sw-setup` adds the side folders to
 
 - **Update:** `sw-setup` re-runs `install-skill` at `@latest`. A current copy
   prints `already up to date`; a different copy is replaced only with
-  `--force`. See [Update](../update.md).
+  `--force`. See [Update](../setup/update.md).
 - **Uninstall:** `uninstall` of the SDK removes the tool's skill, `specs/.rfp/`,
   `specs/.editor/` and `var/sw-ai-sdk/tender/`. Your analysis documents and
   exported workbooks stay. To remove only the tool, run `uninstall-skill` with

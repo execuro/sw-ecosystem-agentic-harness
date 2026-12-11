@@ -14,8 +14,8 @@ coding agent turn a briefing into a PRD, a PRD into a technical spec, a spec
 into tested code, and tested code into a project wiki page.
 {: .fs-6 .fw-300 }
 
-[Quick start](quick-start.md){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
-[Installation & setup](installation.md){: .btn .fs-5 .mb-4 .mb-md-0 }
+[Quick start](get-started/quick-start.md){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Installation & setup](setup/installation.md){: .btn .fs-5 .mb-4 .mb-md-0 }
 
 ---
 
@@ -59,17 +59,11 @@ While they work, the agents look up Shopware behaviour in the
 
 ## Where to go next
 
-- [Quick start](quick-start.md): install in one command and check it worked.
-- [Your first feature](your-first-feature.md): the daily loop, from a briefing
-  to tested code and a wiki page.
-- [Installation & setup](installation.md): prerequisites, the install and how
-  `sw-setup` completes the environment.
-- [Joining a project](joining-a-project.md): a colleague already set it up.
-- [Concepts](concepts.md): how it works, and a glossary.
-- [Components](components/index.md): what each of the four packages does.
-- [Security & data](security.md): what runs, what is allowed, what goes over
-  the network.
-- [Update](update.md): keep every component current.
-- [Uninstallation](uninstallation.md): remove the SDK from a project.
-- [Troubleshooting](troubleshooting.md): conflicts, drift and manual steps.
-- [Reference](reference.md): every command, flag and file the installer writes.
+- **[Get started](get-started/index.md):** install in one command, then take
+  [your first feature](get-started/your-first-feature.md) from briefing to wiki
+  page.
+- **[Install & maintain](setup/index.md):** prerequisites, update, uninstall,
+  troubleshooting.
+- **[Components](components/index.md):** what each of the four packages does.
+- **[Reference](reference/index.md):** installer commands and files, glossary,
+  security.

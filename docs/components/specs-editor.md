@@ -104,7 +104,7 @@ telemetry, and no binding beyond `127.0.0.1`.
 
 - **Update:** `sw-setup` re-runs `install-skill` at `@latest`. A current copy
   prints `already up to date`; a different copy is replaced only with
-  `--force`. See [Update](../update.md).
+  `--force`. See [Update](../setup/update.md).
 - **Uninstall:** `uninstall` of the SDK removes the editor's skill and its
   session folders `specs/.editor/`. Your PRDs and specs stay. To remove only the
   editor, run `uninstall-skill` with the same `--target`:

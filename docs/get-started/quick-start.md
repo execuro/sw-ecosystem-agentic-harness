@@ -1,6 +1,7 @@
 ---
 title: Quick start
-nav_order: 2
+parent: Get started
+nav_order: 1
 description: Install the Shopware AI SDK into a Shopware 6 project in one command and check that it works.
 ---
 
@@ -19,11 +20,11 @@ agent and let `sw-setup` finish the environment. About five minutes.
   Cursor.
 
 The full list, with `shopware-cli` and the dev environment, is in
-[Installation & setup](installation.md#prerequisites).
+[Installation & setup](../setup/installation.md#prerequisites).
 
 ## 1. Install
 
-The installer of the [Agentic Harness](components/agentic-harness.md) sets up
+The installer of the [Agentic Harness](../components/agentic-harness.md) sets up
 the whole SDK. From the root of your Shopware project:
 
 ```bash
@@ -75,12 +76,12 @@ documentation use the Claude Code form
 ([how to start a skill](your-first-feature.md#how-to-start-a-skill)).
 
 The installer only writes the Agentic Harness files and registers the
-[Dev Knowledgebase](components/knowledge-base.md). `sw-setup` checks everything else
+[Dev Knowledgebase](../components/knowledge-base.md). `sw-setup` checks everything else
 the skills need (`vendor/`, Node, `shopware-cli`, the knowledge-base MCP, the
 acceptance-test project and its Playwright browsers, per-plugin test
 scaffolding, the project wiki and the two optional editors, the
-[Specs Editor](components/specs-editor.md) and the
-[Tender Discovery Tool](components/tender-discovery-tool.md)) and prints one
+[Specs Editor](../components/specs-editor.md) and the
+[Tender Discovery Tool](../components/tender-discovery-tool.md)) and prints one
 readiness table, one ticked or unticked line per check.
 
 When rows are missing it asks one yes or no question and fixes them. It is done
@@ -103,6 +104,6 @@ Running `install` a second time is the other check: it must print a single
 - Working with colleagues? Each of them follows
   [Joining a project](joining-a-project.md).
 - Every command, flag and file the installer writes is in
-  [Reference](reference.md).
+  [Installer CLI](../reference/installer.md).
 - Remove everything again with one command: see
-  [Uninstallation](uninstallation.md).
+  [Uninstallation](../setup/uninstallation.md).

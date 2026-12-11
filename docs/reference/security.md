@@ -1,6 +1,7 @@
 ---
 title: Security & data
-nav_order: 8
+parent: Reference
+nav_order: 3
 description: What the SDK runs on your machine, what it lets the agents do, and what goes over the network.
 ---
 

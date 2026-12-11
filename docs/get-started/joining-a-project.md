@@ -1,6 +1,7 @@
 ---
 title: Joining a project
-nav_order: 5
+parent: Get started
+nav_order: 3
 description: What to do when you clone a Shopware project where a colleague already set up the SDK.
 ---
 

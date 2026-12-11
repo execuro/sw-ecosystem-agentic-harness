@@ -67,7 +67,7 @@ corpus's own index pages, keywords, hubs and synonyms.
 
 Inside the SDK there is nothing to install: the installer registers the server
 and your coding agent starts it through `npx` when it needs it. See
-[Installation & setup](../reference.md#mcp-servers-and-permission-rules).
+[Installation & setup](../reference/installer.md#mcp-servers-and-permission-rules).
 
 `sw-setup` checks it in the **KB MCP** row of its readiness table, with one
 `kb_status` call.

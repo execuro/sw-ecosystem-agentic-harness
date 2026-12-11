@@ -1,6 +1,7 @@
 ---
 title: Update
-nav_order: 9
+parent: Install & maintain
+nav_order: 2
 description: Keep every component of the Shopware AI SDK current.
 ---
 
@@ -12,9 +13,9 @@ The four components update on different schedules.
 
 | What | How it updates |
 | --- | --- |
-| [Agentic Harness](components/agentic-harness.md): skills, sub-agents, permission rules, MCP registrations | Re-run `install` at `@latest` |
-| [Dev Knowledgebase](components/knowledge-base.md) and `playwright`, the MCP servers | By themselves. They are registered at `@latest`, so your agent fetches the newest build the next time it starts one |
-| [Specs Editor](components/specs-editor.md), [Tender Discovery Tool](components/tender-discovery-tool.md) | `sw-setup`, by re-running each package's own `install-skill` at `@latest` |
+| [Agentic Harness](../components/agentic-harness.md): skills, sub-agents, permission rules, MCP registrations | Re-run `install` at `@latest` |
+| [Dev Knowledgebase](../components/knowledge-base.md) and `playwright`, the MCP servers | By themselves. They are registered at `@latest`, so your agent fetches the newest build the next time it starts one |
+| [Specs Editor](../components/specs-editor.md), [Tender Discovery Tool](../components/tender-discovery-tool.md) | `sw-setup`, by re-running each package's own `install-skill` at `@latest` |
 
 ## Update the Agentic Harness
 

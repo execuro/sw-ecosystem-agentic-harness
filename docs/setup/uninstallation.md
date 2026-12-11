@@ -1,6 +1,7 @@
 ---
 title: Uninstallation
-nav_order: 10
+parent: Install & maintain
+nav_order: 3
 description: Remove the Shopware AI SDK from a project with one command, and what uninstall removes and keeps.
 ---
 
@@ -26,10 +27,10 @@ npx -y @execuro-sw-ecosystem/sw-ecosystem-agentic-harness@latest uninstall --yes
 ```
 
 It covers all four components: the
-[Agentic Harness](components/agentic-harness.md) files, the
-[Dev Knowledgebase](components/knowledge-base.md) registration and the skills
-of the [Specs Editor](components/specs-editor.md) and the
-[Tender Discovery Tool](components/tender-discovery-tool.md).
+[Agentic Harness](../components/agentic-harness.md) files, the
+[Dev Knowledgebase](../components/knowledge-base.md) registration and the skills
+of the [Specs Editor](../components/specs-editor.md) and the
+[Tender Discovery Tool](../components/tender-discovery-tool.md).
 
 A successful run prints a one-line summary, for example
 "Removed the Shopware agentic harness", with how many files were removed and
@@ -52,7 +53,7 @@ npx -y @execuro-sw-ecosystem/sw-ecosystem-agentic-harness@latest uninstall --yes
 
 ## What it removes and what it keeps
 
-![What uninstall removes and what it keeps](assets/diagrams/uninstall.svg)
+![What uninstall removes and what it keeps](../assets/diagrams/uninstall.svg)
 
 ### Removed
 

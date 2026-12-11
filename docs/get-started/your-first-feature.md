@@ -1,6 +1,7 @@
 ---
 title: Your first feature
-nav_order: 3
+parent: Get started
+nav_order: 2
 description: Take one feature from a briefing to tested code and a wiki page, step by step.
 ---
 
@@ -27,7 +28,7 @@ the project wiki. This is the loop you will run every day.
 
 ## The loop
 
-![One feature, from briefing to wiki page](assets/diagrams/feature-flow.svg)
+![One feature, from briefing to wiki page](../assets/diagrams/feature-flow.svg)
 
 | Step | Skill | You get | Ready when |
 | --- | --- | --- | --- |
@@ -68,7 +69,7 @@ What happens:
    becomes the start of every file name for this feature. Without a ticket it
    uses the next free number, such as `0008`.
 2. **Research.** A product-manager sub-agent checks what stock Shopware already
-   does, in the [Dev Knowledgebase](components/knowledge-base.md) and in
+   does, in the [Dev Knowledgebase](../components/knowledge-base.md) and in
    `vendor/`, and what your plugins in `custom/` already cover.
 3. **Draft.** The agent writes `specs/SHOP-412-delivery-date.md`: goal, scope,
    functional requirements (FR) and acceptance criteria (AC).
@@ -120,7 +121,7 @@ Next: sw-implement-feature specs/SHOP-412-delivery-date-spec.md
 
 Add `--editor` to step 1 or 2 to review the document on a local page: select a
 block, attach a note, pick answers, then send them to the agent in one batch.
-See [Specs Editor](components/specs-editor.md).
+See [Specs Editor](../components/specs-editor.md).
 
 ```text
 /sw-design-requirements specs/SHOP-412-delivery-date.md --editor
@@ -205,4 +206,4 @@ changes and commit them as you always do, including the files in `specs/`.
 | `specs/<id>-<slug>-verification.md` | `sw-verify-feature` |
 | `docs/project-wiki/...` | `sw-document-feature` |
 
-New to these words? See [Concepts](concepts.md).
+New to these words? See the [Glossary](../reference/glossary.md).

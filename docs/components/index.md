@@ -1,6 +1,6 @@
 ---
 title: Components
-nav_order: 7
+nav_order: 4
 has_children: true
 description: The four packages of the Shopware AI SDK.
 ---
@@ -20,5 +20,5 @@ Agentic Harness; these pages describe what each package does on its own.
 | [Tender Discovery Tool](tender-discovery-tool.md) | `@execuro-sw-ecosystem/sw-tender-discovery-tool` | no |
 
 Installing, updating and removing them is covered once for the whole SDK:
-[Installation & setup](../installation.md), [Update](../update.md) and
-[Uninstallation](../uninstallation.md).
+[Installation & setup](../setup/installation.md), [Update](../setup/update.md) and
+[Uninstallation](../setup/uninstallation.md).
